@@ -21,6 +21,7 @@ oman_tea_tool/
 │   ├── analysis.py             Sensitivity, scenarios, location comparison, break-even utilisation
 │   ├── model.py                Input dictionary, provenance labels, location application, currency
 │   ├── charts.py               Plotly charts (used by both the app and the PDF report)
+│   ├── capex_estimator.py      Equipment cost estimator: Turton correlations + CEPCI (optional)
 │   ├── report.py               Input register, KPI table, PDF and Excel export
 │   └── ai.py                   Rule-based checks + optional Claude assistant
 ├── data/
@@ -42,6 +43,7 @@ oman_tea_tool/
 │   ├── validation_results.md   Comparison results
 │   ├── case2_benchmark.py / .md  Case 2 vs published paper (one assumption at a time)
 │   ├── case2_reconciliation.py / .md  Why Case 2 differed from the paper, and what is still unexplained
+│   ├── openpytea_check.py / .md  Same project through an independently written TEA package
 ├── tests/                      pytest: textbook benchmarks, integrity rules, UI workflow, AI layer (mocked)
 └── docs/METHODS.md             Formulas and conventions (also shown in the app)
 ```
@@ -70,6 +72,11 @@ PDF export renders charts with Kaleido, which needs Google Chrome or Chromium in
 * **Run Assessment** is the only button that calculates. Editing never runs the model. Results, charts, comparisons, PDF and Excel all come from the same run, and each export names its run number and time. After an edit the app shows *Inputs changed. Click Run Assessment to update results.*
 * Percentages are entered as percent (10 for 10 %). Fractions are labelled as fractions with an example (0.6 = 60 %).
 
+### Two optional extras
+
+* **Global sensitivity (Sobol).** The tornado chart moves one input at a time. On *Results → Sensitivity & scenarios* there is a second chart beside it that varies every input together over the same ± range and splits the variance of the NPV between them: S1 is what an input explains on its own, ST adds its interactions. It needs about a thousand engine runs, so it is started with its own button rather than being part of Run Assessment, and the result is included in the PDF and Excel once it has been run. Fixed seed, so the same settings always give the same indices.
+* **Equipment CAPEX estimator.** On *Project inputs → Capital & land* you can list the main equipment with sizes and get a purchased and installed cost from published size-cost correlations (mostly Turton et al. 2018, Appendix A), escalated to a chosen year with the CEPCI and converted at the CBO peg. It is a study-level estimate (about −30 % to +50 %), it is shown against the CAPEX you typed in, and it changes nothing until you click *Add to the CAPEX table* — rows added that way are labelled *Derived / calculated* with their source.
+
 ## Demonstration steps (about 10 minutes)
 
 1. **Case 1 benchmark.** Home → *Case 1* → *Textbook basis* → *Run Assessment*. NPV = 6,158,093 USD and IRR = 15.3 %, the published values of Sullivan et al. (2019) Example 7-18.
@@ -78,7 +85,9 @@ PDF export renders charts with Kaleido, which needs Google Chrome or Chromium in
 4. **New project.** Home → *New Project in Oman*. Example test inputs (test assumptions, not data): 10,000 t/yr ammonia at 300 OMR/t, 1-year construction, 3-year operation, 3,000,000 OMR capital, electricity 5,000 kWh/t × 0.020 OMR/kWh, fixed cost 500,000 OMR/yr, working capital 300,000 OMR, both switches OFF, discount rate 10 %. Expected: cash flows −3,300,000, +1,500,000, +1,500,000, +1,800,000 OMR; NPV 655,672.43 OMR; IRR 20.62 % (at 12 %: NPV 516,280.98 OMR).
 5. **Switches.** Turn *Include taxes and customs* on (Oman reference values appear beside the fields) and/or *Include loan financing* on (project and equity results are shown separately), then *Run Assessment*.
 6. **Report.** Results → *Report & downloads* → *Build PDF report* / *Build Excel workbook*.
-7. **Validation.** `python -m pytest -q tests` and `python validation/compare.py`.
+7. **Validation.** `python -m pytest -q tests`, `python validation/compare.py` (engine vs an independent formula spreadsheet) and `python validation/openpytea_check.py` (the same project through OpenPyTEA, a separately written TEA package).
+8. **Sobol.** Results → *Sensitivity & scenarios* → *Run Sobol analysis* (about 15 s at the standard sample size).
+9. **CAPEX estimator.** Project inputs → *Capital & land* → *Open the equipment cost estimator*. A 10 kW carbon-steel centrifugal pump costs 3,950 USD on the 2001 Turton basis, 8,014 USD escalated to 2024, 25,646 USD installed for a fluids plant.
 
 ## Deploying online (Streamlit Community Cloud, free)
 
@@ -97,3 +106,9 @@ Every sourced input shows its label beside the field (Verified, Course files, De
 ## Known limitations
 
 See *Results → Methods*, the PDF report's limitations section, and the technical report. The AI assistant was tested with a mocked client only; live API calls were not executed during development because no API key was available in the build environment.
+
+The two extras above have limits of their own:
+
+* **Sobol indices** rank the inputs under a symmetric uniform range that the user chooses. That range is an assumption, not a fitted distribution, so the indices say which inputs drive the spread; they are not probabilities of any outcome. *Operating life* is left out by default because the engine rounds it to whole years, which makes the output a step function and the indices noisy.
+* **The CAPEX estimator** is a study-level estimate from generic correlations. It covers process equipment only: no land, working capital, licences, site preparation or owner's costs. It extrapolates above a correlation's published size range and refuses sizes below it, warning in both cases. Two conventions of the correlation package are worth knowing and are stated in the app: the material factor multiplies the installed cost rather than the purchased cost, so the purchased-cost column is the carbon-steel figure for that size; and Turton's own tables instead apply a material factor to the purchased cost.
+* **The OpenPyTEA cross-check** matches capital, working capital, revenue, operating costs, annual cash flows and IRR exactly on the ammonia test project. The NPV differs because OpenPyTEA discounts the first year while this tool follows the textbook convention of an undiscounted time zero; the difference is exactly a factor of (1 + i) and nothing is left unexplained. See `validation/openpytea_check.md`.
