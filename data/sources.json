@@ -140,5 +140,40 @@
     "type": "verified",
     "accessed": "2026-12-06",
     "applies_to": "Software defaults used by Case 2's source study: income tax 40 %; NPV at 7/9/11 %; construction 30 months; start-up 4 months; life 15 yr; salvage 5 % of DFC; depreciation 10 yr; net profit = gross profit - tax + depreciation; ROI = net profit / TCI; payback = TCI / net profit; no tax in years with negative cumulative net profit. Depreciation is part of facility-dependent cost only under the capital-investment estimating option, which is not the default. Whether the paper kept these defaults is not stated."
+  },
+  "SALIB2017": {
+    "name": "Herman, J., Usher, W. (2017). SALib: An open-source Python library for sensitivity analysis. Journal of Open Source Software, 2(9), 97. doi:10.21105/joss.00097 (MIT licence)",
+    "url": "https://github.com/SALib/SALib",
+    "type": "verified",
+    "accessed": "2026-12-07",
+    "applies_to": "Global (Sobol) sensitivity analysis: Saltelli sampling and first/total-order variance indices"
+  },
+  "SALTELLI2010": {
+    "name": "Saltelli, A. et al. (2010). Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index. Computer Physics Communications, 181(2), 259-270",
+    "url": "https://doi.org/10.1016/j.cpc.2009.09.018",
+    "type": "verified",
+    "accessed": "2026-12-07",
+    "applies_to": "Method behind the Sobol first-order and total-order indices used in the global sensitivity analysis"
+  },
+  "TURTON2018": {
+    "name": "Turton, R., Shaeiwitz, J.A., Bhattacharyya, D., Whiting, W.B. (2018). Analysis, Synthesis and Design of Chemical Processes, 5th ed. Pearson. Equipment cost correlations, Appendix A (Table A.1)",
+    "url": "(textbook; correlations applied through the OpenPyTEA package)",
+    "type": "verified",
+    "accessed": "2026-12-07",
+    "applies_to": "CAPEX estimator: purchased equipment cost correlations (2001 cost basis) and installation factors"
+  },
+  "OPENPYTEA": {
+    "name": "Tamarona, P.B. OpenPyTEA 3.2.3: open-source Python toolkit for techno-economic assessment (MIT licence)",
+    "url": "https://github.com/pbtamarona/OpenPyTEA",
+    "type": "verified",
+    "accessed": "2026-12-07",
+    "applies_to": "CAPEX estimator (Turton correlations, CEPCI adjustment, installation factors) and the independent cash-flow cross-check in validation/"
+  },
+  "CEPCI": {
+    "name": "Chemical Engineering Plant Cost Index (CEPCI), annual values 1990-2024 as bundled with OpenPyTEA, originally published via the University of Manchester GCED teaching pages",
+    "url": "https://www.training.itservices.manchester.ac.uk/public/gced/CEPCI.html",
+    "type": "verified",
+    "accessed": "2026-12-07",
+    "applies_to": "Escalating equipment costs from the correlation's cost year to the chosen target year. 2024 index = 800.0"
   }
 }

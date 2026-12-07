@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 
+import numpy as np
 import pandas as pd
 
 from .engine import InputError, run
@@ -121,6 +122,127 @@ def spider(p, params=None, steps=(0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3), metric="NP
             except InputError:
                 rows.append({"Parameter": name, "Change (%)": round((m - 1) * 100), metric: None})
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# Global (variance-based) sensitivity: Sobol indices via SALib
+#
+# The tornado and spider charts above are LOCAL: one input is moved at a time
+# and every other input stays at its base value. Sobol indices are GLOBAL: all
+# inputs vary together over their ranges, so the result also shows how much of
+# the spread in NPV comes from interactions between inputs.
+#
+#   S1  first-order index  - share of the variance of NPV explained by that
+#                            input on its own.
+#   ST  total-order index  - share explained by that input on its own plus all
+#                            of its interactions with the other inputs.
+#   ST - S1 is therefore the part that only appears in combination with others,
+#   and the S1 values sum to less than 1 when interactions matter.
+#
+# Reference: Saltelli et al. (2010); SALib (Herman and Usher, 2017).
+# ---------------------------------------------------------------------------
+
+# "Operating life" is excluded by default: _scale_life rounds the result to a
+# whole number of years, so the model output is a step function of that input
+# and the variance-based indices become noisy and hard to read.
+SOBOL_EXCLUDE_BY_DEFAULT = ("Operating life",)
+
+
+def sobol_params(p):
+    """Parameters offered for the Sobol analysis, in tornado-chart order."""
+    return [x for x in applicable_params(p) if x not in SOBOL_EXCLUDE_BY_DEFAULT]
+
+
+def sobol_sensitivity(p, params=None, rng=0.2, n=128, seed=42, metric="NPV",
+                      calc_second_order=False, progress=None):
+    """Variance-based (Sobol) sensitivity of `metric` to the same multipliers the
+    tornado chart uses.
+
+    Each selected parameter is multiplied by a factor drawn uniformly from
+    [1 - rng, 1 + rng] - the same range as the tornado and spider charts - and
+    all parameters are varied together.
+
+    Parameters
+    ----------
+    p : dict             project inputs (already passed through workflow.prepare)
+    params : list | None parameter names; defaults to sobol_params(p)
+    rng : float          half-width of the multiplier range (0.2 = +/-20 %)
+    n : int              SALib base sample size; model runs = n * (d + 2)
+                         with calc_second_order False, n * (2d + 2) with True
+    seed : int           fixed so the same inputs always give the same indices
+    metric : str         "NPV", "IRR" or "MSP"
+    progress : callable  optional progress(done, total) for the UI
+
+    Returns
+    -------
+    dict with keys:
+        indices   DataFrame [Parameter, S1, S1 conf, ST, ST conf, Interaction]
+        meta      dict (runs, failed, n, rng, seed, metric, params, second_order)
+        reason    str - why there is no result (then indices is None)
+    """
+    from SALib.analyze import sobol as sobol_analyze
+    from SALib.sample import sobol as sobol_sample
+
+    names = list(params if params is not None else sobol_params(p))
+    meta = {"n": int(n), "range": float(rng), "seed": int(seed), "metric": metric,
+            "parameters": names, "second_order": bool(calc_second_order), "runs": 0, "failed": 0}
+    if len(names) < 2:
+        return {"indices": None, "meta": meta,
+                "reason": "Sobol analysis needs at least two varying inputs; this project has "
+                          f"{len(names)}."}
+    bad = [x for x in names if x not in SENS_PARAMS]
+    if bad:
+        raise InputError(f"Unknown sensitivity parameter(s): {', '.join(bad)}")
+
+    problem = {"num_vars": len(names), "names": names,
+               "bounds": [[1.0 - rng, 1.0 + rng]] * len(names)}
+    X = sobol_sample.sample(problem, int(n), calc_second_order=calc_second_order, seed=int(seed))
+    total = len(X)
+    meta["runs"] = total
+
+    Y = np.full(total, np.nan)
+    for i, row in enumerate(X):
+        q = copy.deepcopy(p)
+        try:
+            for name, m in zip(names, row):
+                SENS_PARAMS[name](q, float(m))
+            r = run(q, compute_msp=(metric == "MSP"))
+            v = {"NPV": r.kpi["NPV (project, after tax)"],
+                 "IRR": r.kpi["IRR (project, after tax)"],
+                 "MSP": r.kpi.get("Minimum selling price (NPV = 0)")}[metric]
+            Y[i] = np.nan if v is None else float(v)
+        except (InputError, KeyError, ValueError, ZeroDivisionError):
+            Y[i] = np.nan
+        if progress is not None and (i % 25 == 0 or i == total - 1):
+            progress(i + 1, total)
+
+    ok = np.isfinite(Y)
+    meta["failed"] = int((~ok).sum())
+    if ok.sum() < 0.5 * total:
+        return {"indices": None, "meta": meta,
+                "reason": f"{meta['failed']} of {total} sample runs did not produce a {metric} "
+                          "(the model failed or the indicator is undefined over much of the range), "
+                          "so the indices would not be meaningful."}
+    if meta["failed"]:
+        # SALib needs a complete matrix; fill the gaps with the median so the
+        # sample layout stays intact. The count is reported beside the chart.
+        Y[~ok] = float(np.median(Y[ok]))
+    if float(np.ptp(Y)) == 0.0:
+        return {"indices": None, "meta": meta,
+                "reason": f"{metric} did not change over the sampled range, so no input can be "
+                          "credited with any of the variance."}
+
+    Si = sobol_analyze.analyze(problem, Y, calc_second_order=calc_second_order,
+                               seed=int(seed), print_to_console=False)
+    df = pd.DataFrame({"Parameter": names,
+                       "S1": Si["S1"], "S1 conf": Si["S1_conf"],
+                       "ST": Si["ST"], "ST conf": Si["ST_conf"]})
+    df["Interaction (ST - S1)"] = (df["ST"] - df["S1"]).clip(lower=0)
+    meta["sum_S1"] = float(np.nansum(Si["S1"]))
+    meta["mean"] = float(np.mean(Y))
+    meta["std"] = float(np.std(Y))
+    return {"indices": df.sort_values("ST", ascending=True).reset_index(drop=True),
+            "meta": meta, "reason": ""}
 
 
 DEFAULT_SCENARIOS = {

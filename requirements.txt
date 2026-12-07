@@ -8,3 +8,8 @@ reportlab==5.0.1
 openpyxl==3.1.5
 anthropic==2.17.0
 pytest==9.1.1
+# Global (Sobol) sensitivity analysis - Sensitivity tab, on demand (MIT licence)
+SALib==1.6.0
+# Turton equipment cost correlations + CEPCI, used by the CAPEX estimator and by
+# validation/openpytea_check.py as an independent cash-flow check (MIT licence)
+OpenPyTEA==3.2.3

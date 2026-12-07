@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from tea import ai, analysis, report, theme
+from tea import ai, analysis, charts, report, theme
 from tea.engine import DEFAULT_DEP_CLASSES
 from tea.model import (STATUS_LABELS, apply_location, get_path, load_locations, load_sources,
                        mark_user_edit, reference_note, set_path)
@@ -1019,6 +1019,86 @@ def result_table(df, cur, unit, drop=()):
     st.dataframe(pd.DataFrame(out), hide_index=True, width="stretch", column_config=cfg)
 
 
+SOBOL_SIZES = {128: "Quick (n = 128)", 256: "Standard (n = 256)", 512: "Fine (n = 512)"}
+
+
+def sobol_panel(run):
+    """Global (Sobol) sensitivity, computed on demand beside the tornado chart.
+
+    It is not part of Run Assessment: it needs roughly a thousand extra engine
+    runs, so the user starts it here and the result is cached on this run."""
+    p = run["inputs"]
+    got = run.get("sobol")
+    if got and got.get("indices") is not None:
+        st.plotly_chart(charts.sobol_chart(got["indices"], got["meta"]), width="stretch", theme=None,
+                        key=f"f_sobol{run['id']}")
+        m = got["meta"]
+        if m.get("failed"):
+            st.caption(f":orange[{m['failed']} of {m['runs']} sample runs did not produce a result and were "
+                       "filled with the median before the indices were calculated.]")
+        if st.button("Run again with different settings", key=f"sob_again{run['id']}"):
+            run["sobol"] = None
+            st.rerun()
+        return
+    if got:
+        st.info(got.get("reason") or "No Sobol result.")
+        if st.button("Try again", key=f"sob_retry{run['id']}"):
+            run["sobol"] = None
+            st.rerun()
+        return
+
+    opts = analysis.sobol_params(p)
+    st.markdown("**Global sensitivity (Sobol)**")
+    if len(opts) < 2:
+        st.info("Sobol analysis needs at least two varying inputs. This project has "
+                f"{len(opts)}, so only the tornado chart is available.")
+        return
+    st.caption("Varies every input together instead of one at a time, and splits the variance of NPV "
+               "between the inputs and their interactions. This runs the engine about a thousand times, "
+               "so it is not part of Run Assessment.")
+    sel = st.multiselect("Inputs to include", opts, default=opts, key=f"sob_p{run['id']}")
+    n = st.selectbox("Sample size", list(SOBOL_SIZES), index=1, format_func=lambda k: SOBOL_SIZES[k],
+                     key=f"sob_n{run['id']}",
+                     help="Larger samples give narrower confidence intervals and take longer.")
+    rng = float((p.get("analysis_settings") or {}).get("sensitivity_range", 0.2) or 0.2)
+    est = n * (len(sel) + 2) if sel else 0
+    st.caption(f"Range ±{rng*100:g} % (same as the tornado chart, set in Advanced settings). "
+               f"About {est:,} model runs.")
+    if st.button("Run Sobol analysis", type="primary", key=f"sob_go{run['id']}", disabled=len(sel) < 2):
+        bar = st.progress(0.0, text="Sampling...")
+        try:
+            out = analysis.sobol_sensitivity(
+                p, params=sel, rng=rng, n=n,
+                progress=lambda d, t: bar.progress(d / t, text=f"Model run {d:,} of {t:,}"))
+        except Exception as exc:
+            bar.empty()
+            st.error(f"Sobol analysis failed: {exc}")
+            return
+        bar.empty()
+        run["sobol"] = out
+        st.rerun()
+
+
+def sobol_table(run):
+    got = run.get("sobol")
+    if not got or got.get("indices") is None:
+        return
+    d = got["indices"].sort_values("ST", ascending=False)
+    st.dataframe(pd.DataFrame({
+        "Input": d["Parameter"],
+        "First order S1": d["S1"], "S1 ±": d["S1 conf"],
+        "Total order ST": d["ST"], "ST ±": d["ST conf"],
+        "Interaction (ST − S1)": d["Interaction (ST - S1)"]}),
+        hide_index=True, width="stretch",
+        column_config={c: st.column_config.NumberColumn(format="%.3f")
+                       for c in ("First order S1", "S1 ±", "Total order ST", "ST ±", "Interaction (ST − S1)")})
+    m = got["meta"]
+    st.caption(f"Sobol indices for {m['metric']}, {m['runs']:,} model runs, ±{m['range']*100:g} % range, "
+               f"seed {m['seed']} (the same settings always give the same indices). "
+               f"S1 sums to {m.get('sum_S1', float('nan')):.2f}. Method: Saltelli sampling, SALib "
+               "(Herman and Usher, 2017); ± is SALib's bootstrap 95 % confidence interval.")
+
+
 def results_section(run, changed, actions):
     if run is None:
         st.info("No results yet. Go to 1 · Project inputs, enter the inputs and click Run Assessment.")
@@ -1129,8 +1209,19 @@ def results_section(run, changed, actions):
                 st.dataframe(res.trace[t], hide_index=True, width="stretch")
     with tabs[3]:
         base, tdf = run["tornado"]
-        st.plotly_chart(run["figs"]["tor"], width="stretch", theme=None, key="f_tor")
+        c1, c2 = st.columns(2, gap="medium")
+        with c1:
+            st.plotly_chart(run["figs"]["tor"], width="stretch", theme=None, key="f_tor")
+        with c2:
+            sobol_panel(run)
+        st.caption("**Local vs global.** The tornado moves one input at a time and holds every other input "
+                   "at its base value, so it shows how much each input matters on its own. The Sobol indices "
+                   "vary every input together over the same ± range and split the variance of the result "
+                   "between them: S1 is what an input explains on its own, ST adds everything it explains "
+                   "through interactions with the other inputs. When the S1 values add up to about 1 the "
+                   "inputs act almost independently; a sum well below 1 means interactions matter.")
         result_table(tdf.sort_values("NPV swing", ascending=False), cur, unit)
+        sobol_table(run)
         st.plotly_chart(run["figs"]["spider"], width="stretch", theme=None, key="f_sp")
         beu = run["beu"]
         st.info("Capacity utilisation giving NPV = 0: " + ("not reached within 0-100 %" if beu is None else f"{beu*100:.1f} %"))
@@ -1218,6 +1309,12 @@ def downloads(run, changed):
         st.warning("Your inputs have changed since this run. These files do not include the changes; click Run "
                    "Assessment first if you want them included.")
     inc_ai = st.checkbox("Include the AI interpretation (if generated)", value=bool(R["ai_text"]))
+    sob = run.get("sobol")
+    has_sobol = bool(sob and sob.get("indices") is not None)
+    if has_sobol:
+        st.caption("The Sobol global sensitivity you ran is included in both files.")
+    else:
+        st.caption("Run the Sobol global sensitivity on the Sensitivity tab first if you want it in these files.")
     c1, c2 = st.columns(2)
     with c1:
         if st.button("Build PDF report", type="primary"):
@@ -1225,14 +1322,21 @@ def downloads(run, changed):
                 extras = {"Scenario results": run["scenarios"],
                           "Location comparison": run["locations"][0].drop(columns=["id"]),
                           "Rule-based input checks": pd.DataFrame(run["checks"])}
-                R["pdf"] = (run["id"], report.build_pdf(p, res, run["figs"], extras,
+                figs = dict(run["figs"])
+                if has_sobol:
+                    figs["sobol"] = charts.sobol_chart(sob["indices"], sob["meta"])
+                    extras["Global sensitivity (Sobol indices)"] = report.sobol_sheet(sob)
+                R["pdf"] = (run["id"], report.build_pdf(p, res, figs, extras,
                                                         R["ai_text"] if inc_ai else None, run_info=run))
         if R["pdf"] and R["pdf"][0] == run["id"]:
             st.download_button(f"Download PDF (Run {run['id']})", R["pdf"][1],
                                f"feasibility_assessment_run{run['id']}.pdf", "application/pdf")
     with c2:
         if st.button("Build Excel workbook"):
-            R["xlsx"] = (run["id"], report.build_xlsx(p, res, {"Scenario results": run["scenarios"]}, run_info=run))
+            sheets = {"Scenario results": run["scenarios"]}
+            if has_sobol:
+                sheets["Sobol sensitivity"] = report.sobol_sheet(sob)
+            R["xlsx"] = (run["id"], report.build_xlsx(p, res, sheets, run_info=run))
         if R["xlsx"] and R["xlsx"][0] == run["id"]:
             st.download_button(f"Download Excel (Run {run['id']})", R["xlsx"][1], f"feasibility_model_run{run['id']}.xlsx",
                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -1248,6 +1352,11 @@ def methods():
     st.latex(r"\text{Tax}_k = t \,(R_k - E_k - d_k + \text{gain}_k), \qquad \text{gain} = MV_T - BV_T")
     st.latex(r"Q_{BE} = \frac{F}{p - v} \qquad Q_{BE,\,dep} = \frac{F + D}{p - v}")
     st.latex(r"\text{MSP}: \; \text{NPV}(p) = 0 \qquad \text{ROI} = \frac{\overline{\text{net profit}}}{\text{TCI}}")
+    st.markdown("Global (Sobol) sensitivity splits the variance of the NPV between the inputs: "
+                "$S_i$ is what input $i$ explains on its own and $S_{Ti}$ adds its interactions, "
+                "so $S_{Ti} - S_i$ is the interaction-only part.")
+    st.latex(r"S_i = \frac{\operatorname{Var}_{x_i}\!\left(\mathbb{E}[\,Y \mid x_i\,]\right)}{\operatorname{Var}(Y)}"
+             r"\qquad S_{Ti} = 1 - \frac{\operatorname{Var}_{x_{\sim i}}\!\left(\mathbb{E}[\,Y \mid x_{\sim i}\,]\right)}{\operatorname{Var}(Y)}")
     st.caption("With taxes switched off, t = 0 and no VAT or customs are added. With loan financing switched off, "
                "the equity cash flow equals the project cash flow.")
     with st.expander("Full method notes"):

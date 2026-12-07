@@ -236,6 +236,34 @@ def tornado_chart(base, df, cur, low, high):
                    height=max(340, 40 * len(d) + 200))
 
 
+def sobol_chart(df, meta, metric="NPV"):
+    """Sobol first-order (S1) and total-order (ST) indices, same bar style as the
+    tornado chart. Error bars are SALib's bootstrap confidence intervals."""
+    if df is None or df.empty:
+        return None
+    d = df.copy()                      # already sorted ascending by ST
+    labels = [_wrap(x, 28) for x in d["Parameter"]]
+    fig = go.Figure()
+    fig.add_bar(y=labels, x=d["S1"], orientation="h", name="First order (S1): on its own",
+                marker_color=T.COPPER, marker_line_color="white", marker_line_width=1.5,
+                error_x=dict(type="data", array=d["S1 conf"], color=TXT2, thickness=1.2, width=4),
+                hovertemplate="%{y}<br>S1 = %{x:.3f}<extra></extra>")
+    fig.add_bar(y=labels, x=d["ST"], orientation="h", name="Total order (ST): incl. interactions",
+                marker_color=T.TEAL, marker_line_color="white", marker_line_width=1.5,
+                error_x=dict(type="data", array=d["ST conf"], color=TXT2, thickness=1.2, width=4),
+                hovertemplate="%{y}<br>ST = %{x:.3f}<extra></extra>")
+    fig.update_layout(barmode="group")
+    rng = meta.get("range", 0.2) * 100
+    s1 = meta.get("sum_S1")
+    sub = (f"All inputs varied together, ±{rng:g} %; {meta.get('runs', 0):,} model runs "
+           f"(Sobol, n = {meta.get('n', '?')}); bars show the share of the variance in {metric}")
+    if s1 is not None:
+        sub += f"; S1 sums to {s1:.2f}"
+    return _layout(fig, f"Global sensitivity of {metric} (Sobol indices)",
+                   "Share of the variance in " + metric + " (0 to 1)", None, sub,
+                   height=max(340, 46 * len(d) + 200))
+
+
 def spider_chart(df, cur, metric="NPV", unit="unit"):
     fig = go.Figure()
     syms = ["circle", "square", "diamond", "triangle-up", "x", "cross", "star", "triangle-down"]

@@ -18,6 +18,7 @@ LIMITATIONS = [
     "Incentives are applied only when the user marks eligibility as documented; eligibility is never inferred by the tool.",
     "Oman tariff, land and incentive values are as published on the access date and may be outdated (see each source's date).",
     "Location comparison changes only parameters with location data (land, electricity, water, gas, tax exemption, customs, VAT); logistics differences need user input.",
+    "Sensitivity analysis (tornado, spider and Sobol) varies inputs over a symmetric user-chosen range with uniform probability; these ranges are assumptions, not fitted distributions, so the indices rank the inputs but are not probabilities of any outcome.",
 ]
 
 
@@ -79,6 +80,31 @@ def inputs_table(p, sources=None):
                          "Tier": "common" if sec in ("products", "capex") else "industry-specific",
                          "Status": STATUS_LABELS.get(i.get("status", "user"), i.get("status")),
                          "Source": name, "Link": url, "Accessed": acc, "Conditions / notes": i.get("note", "")})
+    return pd.DataFrame(rows)
+
+
+def sobol_sheet(sob):
+    """Sobol indices as one table for the Excel sheet and the PDF, with the
+    settings that produced them appended so the result can be reproduced."""
+    if not sob or sob.get("indices") is None:
+        return pd.DataFrame()
+    d = sob["indices"].sort_values("ST", ascending=False)
+    m = sob["meta"]
+    rows = [{"Input": r["Parameter"],
+             "First order S1": round(float(r["S1"]), 4),
+             "S1 confidence +/-": round(float(r["S1 conf"]), 4),
+             "Total order ST": round(float(r["ST"]), 4),
+             "ST confidence +/-": round(float(r["ST conf"]), 4),
+             "Interaction (ST - S1)": round(float(r["Interaction (ST - S1)"]), 4)}
+            for _, r in d.iterrows()]
+    note = (f"Metric {m['metric']}; all inputs varied together over +/-{m['range']*100:g} %; "
+            f"Saltelli sampling n = {m['n']}, {m['runs']} model runs, seed {m['seed']}; "
+            f"S1 sums to {m.get('sum_S1', float('nan')):.3f}"
+            + (f"; {m['failed']} failed runs filled with the median" if m.get("failed") else "")
+            + ". Confidence intervals are SALib bootstrap values. Method: Saltelli et al. (2010), "
+              "SALib (Herman and Usher, 2017).")
+    rows.append({"Input": "Method and settings", "First order S1": None, "S1 confidence +/-": None,
+                 "Total order ST": None, "ST confidence +/-": None, "Interaction (ST - S1)": note})
     return pd.DataFrame(rows)
 
 

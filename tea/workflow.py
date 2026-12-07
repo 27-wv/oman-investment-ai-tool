@@ -280,6 +280,7 @@ def run_assessment(p: dict, run_id: int, original: dict | None = None) -> dict:
             "basis": analysis.basis_rows(q, res), "rate_table": rt, "group": group,
             "tornado": (base, tdf), "spider": spider, "scenarios": scdf, "locations": (ldf, llogs),
             "beu": analysis.npv_breakeven_utilisation(q), "checks": rule_checks(q, res),
+            "sobol": None,   # filled in on demand from the Sensitivity tab (see app.sobol_panel)
             "figs": figs, "description": describe_run(q, res, zeroed), "zeroed": zeroed,
             "changes": diff_inputs(prepare(original)[0], q) if original else pd.DataFrame()}
 
