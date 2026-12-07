@@ -1,0 +1,474 @@
+{
+  "meta": {
+    "name": "Custom Oman project - HDPE pipe extrusion plant, Sohar Industrial City (user-defined)",
+    "industry": "Plastics products",
+    "product": "HDPE pressure pipe",
+    "location": "sohar_ic",
+    "currency": "OMR",
+    "product_unit": "t"
+  },
+  "technical": {
+    "capacity_basis": "annual",
+    "nameplate_capacity": 12000,
+    "utilization": 0.85,
+    "ramp_up": [
+      0.6,
+      0.85
+    ],
+    "yield": 0.97,
+    "losses": 0.01,
+    "sell_through": 1.0
+  },
+  "timing": {
+    "construction_years": 2,
+    "capex_phasing": [
+      0.4,
+      0.6
+    ],
+    "start_year": 2027,
+    "operating_years": 15
+  },
+  "products": [
+    {
+      "label": "HDPE pipe",
+      "is_main": true,
+      "price": 720.0,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Regrind / scrap sales",
+      "is_main": false,
+      "ratio_to_main": 0.02,
+      "price": 150.0,
+      "status": "user",
+      "source": null
+    }
+  ],
+  "capex": [
+    {
+      "id": "lines",
+      "label": "Extrusion lines (3)",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 2400000,
+      "dep_class": "equipment",
+      "imported_share": 1.0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "aux",
+      "label": "Auxiliary systems (chillers, compressors, silos)",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 400000,
+      "dep_class": "equipment",
+      "imported_share": 0.8,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "inst",
+      "label": "Installation & piping",
+      "group": "Installation",
+      "basis": "pct_equipment",
+      "value": 0.25,
+      "dep_class": "equipment",
+      "imported_share": 0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "ei",
+      "label": "Electrical & instrumentation",
+      "group": "Installation",
+      "basis": "pct_equipment",
+      "value": 0.12,
+      "dep_class": "equipment",
+      "imported_share": 0.5,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "bldg",
+      "label": "Production & warehouse buildings",
+      "group": "Buildings & construction",
+      "basis": "abs",
+      "value": 1000000,
+      "dep_class": "industrial_buildings",
+      "imported_share": 0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "site",
+      "label": "Site preparation & utility connections",
+      "group": "Site & infrastructure",
+      "basis": "abs",
+      "value": 300000,
+      "dep_class": "infrastructure",
+      "imported_share": 0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "eng",
+      "label": "Engineering & project management",
+      "group": "Engineering & owner's costs",
+      "basis": "pct_equipment",
+      "value": 0.08,
+      "dep_class": "equipment",
+      "imported_share": 0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "perm",
+      "label": "Permits & approvals",
+      "group": "Engineering & owner's costs",
+      "basis": "abs",
+      "value": 50000,
+      "dep_class": "equipment",
+      "imported_share": 0,
+      "vatable": false,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "cont",
+      "label": "Contingency",
+      "group": "Contingency",
+      "basis": "pct_direct",
+      "value": 0.1,
+      "dep_class": "equipment",
+      "imported_share": 0,
+      "vatable": false,
+      "status": "user",
+      "source": null
+    },
+    {
+      "id": "own",
+      "label": "Owner's costs",
+      "group": "Engineering & owner's costs",
+      "basis": "pct_direct",
+      "value": 0.03,
+      "dep_class": "equipment",
+      "imported_share": 0,
+      "vatable": false,
+      "status": "user",
+      "source": null
+    }
+  ],
+  "variable_costs": [
+    {
+      "label": "HDPE resin",
+      "category": "Raw materials",
+      "specific_consumption": 1.02,
+      "consumption_unit": "t",
+      "unit_price": 400.0,
+      "basis": "gross",
+      "esc": "raw_materials",
+      "imported_share": 0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Carbon-black masterbatch",
+      "category": "Raw materials",
+      "specific_consumption": 0.025,
+      "consumption_unit": "t",
+      "unit_price": 900.0,
+      "basis": "gross",
+      "esc": "raw_materials",
+      "imported_share": 1.0,
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Electricity",
+      "category": "Electricity",
+      "specific_consumption": 600,
+      "consumption_unit": "kWh",
+      "unit_price": 0.025,
+      "basis": "gross",
+      "esc": "utilities",
+      "vatable": true,
+      "status": "verified",
+      "source": "APSR_TARIFF2025"
+    },
+    {
+      "label": "Water",
+      "category": "Water",
+      "specific_consumption": 2.0,
+      "consumption_unit": "m3",
+      "unit_price": 0.99,
+      "basis": "gross",
+      "esc": "utilities",
+      "vatable": true,
+      "status": "verified",
+      "source": "WATER_TARIFF2020"
+    },
+    {
+      "label": "Packaging",
+      "category": "Packaging",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t sold",
+      "unit_price": 8.0,
+      "basis": "sales",
+      "esc": "other_opex",
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Outbound logistics",
+      "category": "Logistics",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t sold",
+      "unit_price": 12.0,
+      "basis": "sales",
+      "esc": "other_opex",
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Waste disposal",
+      "category": "Waste",
+      "specific_consumption": 0.01,
+      "consumption_unit": "t",
+      "unit_price": 25.0,
+      "basis": "gross",
+      "esc": "other_opex",
+      "vatable": true,
+      "status": "user",
+      "source": null
+    }
+  ],
+  "fixed_costs": [
+    {
+      "label": "Staff (60 FTE)",
+      "category": "Labour",
+      "basis": "headcount",
+      "headcount": 60,
+      "salary": 7200,
+      "benefits_share": 0.15,
+      "esc": "labour",
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Training",
+      "category": "Labour",
+      "basis": "abs",
+      "value": 20000,
+      "esc": "labour",
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Maintenance & spares",
+      "category": "Maintenance",
+      "basis": "pct_fci",
+      "value": 0.03,
+      "esc": "other_opex",
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Insurance",
+      "category": "Insurance",
+      "basis": "pct_fci",
+      "value": 0.01,
+      "esc": "other_opex",
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Administration & overhead",
+      "category": "Administration",
+      "basis": "abs",
+      "value": 150000,
+      "esc": "other_opex",
+      "vatable": true,
+      "status": "user",
+      "source": null
+    },
+    {
+      "label": "Permits, licences & other fixed",
+      "category": "Other fixed",
+      "basis": "abs",
+      "value": 25000,
+      "esc": "other_opex",
+      "status": "user",
+      "source": null
+    }
+  ],
+  "land": {
+    "mode": "lease",
+    "area_m2": 25000,
+    "lease_rate": 1.0,
+    "status": "verified",
+    "source": "OPAZ_MADAYN"
+  },
+  "working_capital": {
+    "method": "months_opex",
+    "value": 2,
+    "recovery_share": 1.0
+  },
+  "startup": {
+    "amount": 150000,
+    "tax_treatment": "expense"
+  },
+  "end_of_life": {
+    "salvage_share": {
+      "equipment": 0.05
+    },
+    "decommissioning_cost": 100000
+  },
+  "overhaul": {
+    "amount": 250000,
+    "interval_years": 5
+  },
+  "other_income": 0,
+  "escalation": {
+    "product_price": 0.01,
+    "raw_materials": 0.01,
+    "utilities": 0.02,
+    "labour": 0.02,
+    "other_opex": 0.01,
+    "capex": 0.02
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "loss_mode": "carryforward",
+    "loss_carryforward_years": 5,
+    "holiday_years": 5,
+    "holiday_eligibility_documented": false,
+    "holiday_losses_indefinite": true,
+    "pillar2_in_scope": false,
+    "payment_lag_years": 0,
+    "vat_rate": 0.05,
+    "vat_nonrecoverable_share": 0.0,
+    "vat_zero_rated_inputs": false,
+    "customs_rate": 0.05,
+    "customs_exempt_capex": false,
+    "customs_exempt_inputs": false
+  },
+  "depreciation": {
+    "classes": {}
+  },
+  "financing": {
+    "debt_share": 0.6,
+    "interest_rate": 0.065,
+    "tenor_years": 7,
+    "grace_years": 1,
+    "repayment": "annuity",
+    "upfront_fee": 0.01,
+    "cost_of_equity": 0.14
+  },
+  "discount": {
+    "rate": 0.1,
+    "basis": "User assumption: nominal after-tax WACC for a mid-size Omani manufacturer"
+  },
+  "provenance": {
+    "technical.nameplate_capacity": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "technical.utilization": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "technical.ramp_up": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "technical.yield": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "technical.losses": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "timing.operating_years": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "timing.construction_years": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "financing.debt_share": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "financing.interest_rate": {
+      "status": "user",
+      "source": "CBO_LENDING2026",
+      "note": "Above the 5.323 % average bank lending rate (Aug 2026) - project-finance margin assumed"
+    },
+    "discount.rate": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "escalation.product_price": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "land.area_m2": {
+      "status": "user",
+      "source": null,
+      "note": "Illustrative user-defined value - not verified"
+    },
+    "tax.cit_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_RATES",
+      "note": ""
+    },
+    "tax.vat_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_OTHER",
+      "note": ""
+    },
+    "tax.customs_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_OTHER",
+      "note": ""
+    },
+    "tax.holiday_years": {
+      "status": "verified",
+      "source": "OPAZ_MADAYN",
+      "note": "Available to industrial projects subject to approval; not applied until documented"
+    }
+  },
+  "case_notes": {
+    "description": "Demonstration of custom-project mode: a 12 kt/yr HDPE pipe plant at Sohar Industrial City. ALL technical and cost values are illustrative user-defined assumptions, not verified data. Only the electricity tariff, water tariff, land rate, CIT, VAT and customs rate come from cited sources.",
+    "source": "User-defined; Oman parameters from sources.json."
+  },
+  "options": {
+    "include_tax": true,
+    "include_financing": true
+  }
+}

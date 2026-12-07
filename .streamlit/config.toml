@@ -1,0 +1,25 @@
+# Same colours and fonts as tea/theme.py (the shared theme)
+[server]
+headless = true
+maxUploadSize = 5
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#07585B"
+backgroundColor = "#FAF6EE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#153438"
+linkColor = "#B65C28"
+borderColor = "#E2D8C6"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F3EEE4"
+baseRadius = "0.55rem"
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap"
+
+[client]
+toolbarMode = "viewer"

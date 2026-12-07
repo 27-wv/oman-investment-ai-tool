@@ -1,0 +1,10 @@
+# Versions the tool was built and tested with (Python 3.13)
+streamlit==1.68.0
+pandas==3.0.5
+numpy==2.5.3
+plotly==7.2.0
+kaleido==1.5.2
+reportlab==5.0.1
+openpyxl==3.1.5
+anthropic==2.17.0
+pytest==9.1.1

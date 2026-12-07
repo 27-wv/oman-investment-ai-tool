@@ -1,0 +1,144 @@
+{
+  "_note": "Source registry. 'accessed' is the date the page was read for this tool. Values change: re-check before use. Status codes: verified = from a credible external source (official or professional), from_files = from the course files supplied by the student, user = user-defined assumption, ai = AI-generated estimate, derived = calculated from other sourced values, unverified = could not be confirmed.",
+  "SULLIVAN2019": {
+    "name": "Sullivan, W.G., Wicks, E.M., Koelling, C.P. (2019). Engineering Economy, 17th ed., Global Edition. Pearson. ISBN 9781292264905",
+    "url": "(course file supplied by the student)",
+    "type": "from_files",
+    "accessed": "2026-12-06",
+    "applies_to": "Methods (Ch. 4, 5, 7, 11); MACRS Table 7-3 p.364; Example 7-18 pp.392-393; Examples 7-13, 7-15, 7-17; Case 6.7 pp.317-319"
+  },
+  "QYYUM_LECTURES": {
+    "name": "Qyyum, M.A. CHPE5412 lecture slides: Time Value of Money; Cost Concepts and Design Economics; Cost-Estimation Techniques; Evaluating a Single Project; Comparison and Selection among Alternatives; Breakeven and Sensitivity Analysis. Sultan Qaboos University",
+    "url": "(course files supplied by the student)",
+    "type": "from_files",
+    "accessed": "2026-12-06",
+    "applies_to": "Breakeven Q = CF/(p - cv); payback; PW/IRR/ERR; power-sizing and index methods"
+  },
+  "BRIEF2026": {
+    "name": "CHPE5412 Semester Project brief, 'Development of an AI-Enabled Techno-Economic Feasibility Assessment Tool for Industrial Projects in Oman', 24 Nov 2026",
+    "url": "(course file supplied by the student)",
+    "type": "from_files",
+    "accessed": "2026-12-06",
+    "applies_to": "Functional requirements and KPIs"
+  },
+  "PWC_OMAN_RATES": {
+    "name": "PwC Worldwide Tax Summaries - Oman, Corporate - Taxes on corporate income (last reviewed 7 Jul 2026)",
+    "url": "https://taxsummaries.pwc.com/oman/corporate/taxes-on-corporate-income",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "CIT 15 %; 3 % SME rate only for Omani establishments/LLCs with capital <= OMR 60,000, gross income <= OMR 150,000, <= 25 employees"
+  },
+  "PWC_OMAN_DEDUCTIONS": {
+    "name": "PwC Worldwide Tax Summaries - Oman, Corporate - Deductions (last reviewed 7 Jul 2026)",
+    "url": "https://taxsummaries.pwc.com/oman/corporate/deductions",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Tax depreciation: permanent buildings SL 4 % (industrial buildings double); pipelines/roads 10 %; pool 1 (heavy machinery, vehicles, computers) 33.33 %; pool 3 (other machinery) 15 % on NBV; losses carried forward 5 years, indefinitely if incurred in a tax-exempt period; no carry-back"
+  },
+  "PWC_OMAN_OTHER": {
+    "name": "PwC Worldwide Tax Summaries - Oman, Corporate - Other taxes (last reviewed 7 Jul 2026)",
+    "url": "https://taxsummaries.pwc.com/oman/corporate/other-taxes",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "VAT 5 % (Royal Decree 121/2020), exports zero-rated; customs duty generally 5 % of CIF value for non-GCC imports; social security for Omani employees (employer 14.5 %)"
+  },
+  "PWC_OMAN_DEVELOPMENTS": {
+    "name": "PwC Worldwide Tax Summaries - Oman, Corporate - Significant developments (last reviewed 7 Jul 2026)",
+    "url": "https://taxsummaries.pwc.com/oman/corporate",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "SEZ/FZ 10-year exemption; Pillar Two 15 % minimum top-up tax announced; Decision 180/2026 on deductibility from 1 Jan 2027"
+  },
+  "DELOITTE2026": {
+    "name": "Deloitte, International Tax - Oman Highlights 2026 (updated January 2026)",
+    "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-omanhighlights-2026.pdf",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "CIT 15 %; 5-year non-renewable manufacturing exemption; free zones 'up to 30 years' (older regime); Pillar Two for groups >= EUR 750 m; VAT registration threshold OMR 38,500"
+  },
+  "EY_SEZFZ2025": {
+    "name": "EY Global Tax News (7 May 2025), 'Oman issues Law on Special Economic Zones and Free Zones' (Royal Decree 38/2025, effective 14 Apr 2025)",
+    "url": "https://taxnews.ey.com/news/2025-0998-oman-issues-law-on-special-economic-zones-and-free-zones",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "10-year income-tax exemption from start of operations for qualifying SEZ/FZ enterprises (extendable twice for special activities); customs exemption on goods for construction/operation and on exports from zones; existing FZ/Duqm enterprises keep earlier benefits"
+  },
+  "OPAZ_MADAYN": {
+    "name": "OPAZ - Industrial Estates (MADAYN) page (page dated 6 Dec 2026)",
+    "url": "https://opaz.gov.om/en/zones/industrial-estates-madayn",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Land OMR 1/m2/yr for first 5 years (industrial use); 5-year profit-tax exemption for industrial projects; customs exemption on production inputs; lease up to 30 years"
+  },
+  "OPAZ_FAQ": {
+    "name": "OPAZ - Support / FAQ",
+    "url": "https://www.opaz.gov.om/en/support/faq",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "5 % VAT not applied in SEZ/FZ subject to zero-rating conditions; customs exemption on exports from FZ/SEZ (not goods sold locally); exemption requires registrations and a Tax Exemption Form"
+  },
+  "SEZAD_COSTS": {
+    "name": "SEZAD (Duqm) - Setup & Running Cost page (last updated 16 Nov 2019)",
+    "url": "https://duqm.gov.om/en/invest/start-your-business/setup-running-cost",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Duqm land lease: heavy industry OMR 0.500, medium 0.850, light 1.000 per m2 per year. Electricity tariffs on this page are pre-2025 and are NOT used"
+  },
+  "APSR_TARIFF2025": {
+    "name": "Oman Observer (29 Dec 2024), 'New cost-reflective electricity tariff system announced' (APSR Decision 44/2024, effective 1 Jan 2025)",
+    "url": "https://www.omanobserver.om/article/1164082/oman/community/new-cost-reflective-electricity-tariff-system-announced",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Non-residential 25 baisa/kWh (first year of implementation); customers > 100 MWh/yr may choose cost-reflective options that APSR resets each year. 2026 values not confirmed"
+  },
+  "WATER_TARIFF2020": {
+    "name": "Oman Economic Review (20 Dec 2020), 'Here's everything you need to know about Oman's new electricity and water tariffs'",
+    "url": "https://oerlive.com/economy/heres-everything-you-need-you-know-about-omans-new-electricity-and-water-tariffs/",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Non-residential water 990 baisa/m3 (2020 announcement; may be outdated; subsidy phase-out 2021-2025)"
+  },
+  "IGC_GAS2025": {
+    "name": "Oman Observer (7 Dec 2025), 'Gas allocations subject to tender under Oman's new gas framework'",
+    "url": "https://www.omanobserver.om/article/1180771/business/gas-allocations-subject-to-tender-under-omans-new-gas-framework",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "No published industrial gas price; allocations > 1 mcm/d over five years are tendered by Integrated Gas Company. Gas price must be user-provided"
+  },
+  "CBO_PEG": {
+    "name": "Central Bank of Oman - Fixed peg (USD 2.6008 per OMR, unchanged since 1986)",
+    "url": "https://cbo.gov.om/Pages/FixedPeg.aspx",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Currency conversion"
+  },
+  "CBO_LENDING2026": {
+    "name": "Oman Observer (16 Nov 2026), 'Oman bank lending rises 13.8%' (CBO data, end-Aug 2026)",
+    "url": "https://www.omanobserver.om/article/1199773/business/banking/oman-bank-lending-rises-138",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Average interest rate on total bank loans 5.323 % (Aug 2026), reference for cost of debt"
+  },
+  "NCSI_CPI2025": {
+    "name": "Zawya, 'Oman's inflation edges down to 1.6% in December' (NCSI CPI data)",
+    "url": "https://www.zawya.com/en/economy/gcc/omans-inflation-edges-down-to-16-in-december-r4wvv85j",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "CPI inflation 1.6 % y/y Dec 2025; 1.0 % average for 2025"
+  },
+  "TZITZILI2025": {
+    "name": "Tzitzili, V., Misailidis, N., Parisis, V., Petrides, D., Georgiadis, M.C. (2025). Synthesis, Design and Techno-Economic Evaluation of a Formic Acid Production Plant from Carbon Dioxide. Processes 13(11), 3626",
+    "url": "https://www.mdpi.com/2227-9717/13/11/3626",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Case study 2 (Case A, homogeneous route): 13.03 kt/yr formic acid; fixed capital USD 21.34 M; total capital USD 26.74 M; operating cost USD 15.39 M/yr (raw materials 36 %, utilities 25 %, labour 15 %, facility-dependent 22 %); unit cost USD 1.18/kg; NPV USD 3.79 M; IRR 9.16 %; break-even price USD 1.36/kg; life 15 yr; inflation 4 %; NPV = 73.00x - 99.53 (USD M, x in USD/kg); ROI 16.75 %; payback 5.97 yr; gross margin 15.66 %; costs and economics computed in SuperPro Designer (Sec. 2.3); 'the unit production cost ... refers exclusively to the ongoing manufacturing expenses' (Sec. 3.1)"
+  },
+  "INTELLIGEN_SPD": {
+    "name": "Intelligen Inc., SuperPro Designer online help, Chapter 9 Economic Evaluation: 'Profitability Analysis' and 'Operating Cost' pages",
+    "url": "https://docs.intelligen.com/spd/SPDWebHelp/Bk7/Chapter9/Profits.htm",
+    "url2": "https://docs.intelligen.com/spd/SPDWebHelp/Bk7/Chapter9/Operating_Cost.htm",
+    "type": "verified",
+    "accessed": "2026-12-06",
+    "applies_to": "Software defaults used by Case 2's source study: income tax 40 %; NPV at 7/9/11 %; construction 30 months; start-up 4 months; life 15 yr; salvage 5 % of DFC; depreciation 10 yr; net profit = gross profit - tax + depreciation; ROI = net profit / TCI; payback = TCI / net profit; no tax in years with negative cumulative net profit. Depreciation is part of facility-dependent cost only under the capital-investment estimating option, which is not the default. Whether the paper kept these defaults is not stated."
+  }
+}

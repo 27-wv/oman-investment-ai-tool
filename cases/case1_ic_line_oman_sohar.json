@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "name": "Case 1 - IC production line, Sohar Industrial City (Oman tax basis)",
+    "industry": "Semiconductor / electronics manufacturing",
+    "product": "Integrated circuits (lumped)",
+    "location": "sohar_ic",
+    "currency": "USD",
+    "product_unit": "USD of gross income"
+  },
+  "technical": {
+    "capacity_basis": "annual",
+    "nameplate_capacity": 30000000,
+    "utilization": 1.0,
+    "ramp_up": [],
+    "yield": 1.0,
+    "losses": 0.0,
+    "sell_through": 1.0
+  },
+  "timing": {
+    "construction_years": 1,
+    "capex_phasing": [
+      1.0
+    ],
+    "start_year": null,
+    "operating_years": 5
+  },
+  "products": [
+    {
+      "label": "Integrated circuits (gross income, lumped)",
+      "is_main": true,
+      "price": 1.0,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "capex": [
+    {
+      "id": "facility",
+      "label": "IC production facility",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 60000000,
+      "dep_class": "equipment",
+      "vatable": false,
+      "imported_share": 1.0,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "variable_costs": [],
+  "fixed_costs": [
+    {
+      "label": "Operating expenses (not split in source)",
+      "category": "Operating expenses",
+      "basis": "abs",
+      "value": 8000000,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "land": {
+    "mode": "lease",
+    "area_m2": 8094,
+    "lease_rate": 2.6008,
+    "status": "verified",
+    "source": "OPAZ_MADAYN"
+  },
+  "working_capital": {
+    "method": "abs",
+    "value": 10000000,
+    "recovery_share": 1.0
+  },
+  "startup": {
+    "amount": 0,
+    "tax_treatment": "expense"
+  },
+  "end_of_life": {
+    "salvage_share": {
+      "equipment": 0.0
+    },
+    "decommissioning_cost": 0
+  },
+  "overhaul": {
+    "amount": 0,
+    "interval_years": 0
+  },
+  "other_income": 0,
+  "escalation": {
+    "product_price": 0,
+    "raw_materials": 0,
+    "utilities": 0,
+    "labour": 0,
+    "other_opex": 0,
+    "capex": 0
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "loss_mode": "carryforward",
+    "loss_carryforward_years": 5,
+    "holiday_years": 0,
+    "holiday_eligibility_documented": false,
+    "holiday_losses_indefinite": true,
+    "pillar2_in_scope": false,
+    "payment_lag_years": 0,
+    "vat_rate": 0.05,
+    "vat_nonrecoverable_share": 0.0,
+    "vat_zero_rated_inputs": false,
+    "customs_rate": 0.05,
+    "customs_exempt_capex": false,
+    "customs_exempt_inputs": false
+  },
+  "depreciation": {
+    "classes": {
+      "macrs5": {
+        "label": "MACRS (GDS) 5-year",
+        "method": "macrs",
+        "macrs_class": 5
+      }
+    }
+  },
+  "financing": {
+    "debt_share": 0,
+    "interest_rate": 0,
+    "tenor_years": 0,
+    "grace_years": 0,
+    "repayment": "annuity",
+    "upfront_fee": 0,
+    "cost_of_equity": null
+  },
+  "discount": {
+    "rate": 0.12,
+    "basis": "After-tax MARR given in Sullivan et al. (2019) Example 7-18"
+  },
+  "provenance": {
+    "technical.nameplate_capacity": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "timing.operating_years": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "working_capital.value": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "tax.cit_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_RATES",
+      "note": ""
+    },
+    "discount.rate": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": "Textbook MARR kept so that only the location/tax effects change"
+    },
+    "tax.loss_mode": {
+      "status": "verified",
+      "source": "PWC_OMAN_DEDUCTIONS",
+      "note": "Stand-alone company: losses carried forward 5 years"
+    },
+    "tax.customs_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_OTHER",
+      "note": ""
+    },
+    "tax.vat_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_OTHER",
+      "note": ""
+    },
+    "land.area_m2": {
+      "status": "derived",
+      "source": "SULLIVAN2019",
+      "note": "'two or more acres' = 2 acres = 8,094 m2 (minimum stated area)"
+    }
+  },
+  "case_notes": {
+    "description": "Same project inputs as the textbook case, re-evaluated under Omani rules at Sohar Industrial City: CIT 15 %, tax depreciation pool 3 (15 % declining balance on NBV), 5-year loss carry-forward, 5 % customs on the imported facility (no exemption assumed), recoverable VAT, Madayn land lease (2 acres at OMR 1/m2/yr) instead of land purchase. The Madayn 5-year industrial exemption is available but is applied only when eligibility is documented (switch in the app).",
+    "source": "Project data: Sullivan et al. (2019) Ex. 7-18. Oman parameters: see sources.json.",
+    "modelling_choices": [
+      "Whole facility placed in Oman depreciation pool 3 (other machinery, 15 %) because the textbook does not split buildings and equipment (user assumption).",
+      "Facility assumed 100 % imported for customs purposes (user assumption)."
+    ]
+  },
+  "options": {
+    "include_tax": true,
+    "include_financing": false
+  }
+}

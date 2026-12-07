@@ -1,0 +1,114 @@
+{
+  "case1_ic_line_oman_sohar.json": {
+    "sheet": "c1_ic_line_oman_sohar",
+    "npv": "B73",
+    "irr": "B74",
+    "cf_row": 70,
+    "tax_row": 69,
+    "ti_row": 66,
+    "rev_row": 41,
+    "opex_row": 48,
+    "dep_row": 63,
+    "K": 6,
+    "equity": {}
+  },
+  "case1_ic_line_textbook.json": {
+    "sheet": "c1_ic_line_textbook",
+    "npv": "B70",
+    "irr": "B71",
+    "cf_row": 67,
+    "tax_row": 66,
+    "ti_row": 64,
+    "rev_row": 41,
+    "opex_row": 46,
+    "dep_row": 61,
+    "K": 6,
+    "equity": {}
+  },
+  "case2_formic_acid_oman_duqm.json": {
+    "sheet": "c2_formic_acid_oman_duqm",
+    "npv": "B83",
+    "irr": "B84",
+    "cf_row": 80,
+    "tax_row": 79,
+    "ti_row": 76,
+    "rev_row": 41,
+    "opex_row": 58,
+    "dep_row": 73,
+    "K": 17,
+    "equity": {}
+  },
+  "case2_formic_acid_oman_duqm.json#holiday": {
+    "sheet": "c2_formic_acid_oman_duqm_hol",
+    "npv": "B83",
+    "irr": "B84",
+    "cf_row": 80,
+    "tax_row": 79,
+    "ti_row": 76,
+    "rev_row": 41,
+    "opex_row": 58,
+    "dep_row": 73,
+    "K": 17,
+    "equity": {},
+    "variant": "holiday"
+  },
+  "case2_formic_acid_oman_duqm_incentives.json": {
+    "sheet": "c2_formic_acid_oman_duqm_incent",
+    "npv": "B83",
+    "irr": "B84",
+    "cf_row": 80,
+    "tax_row": 79,
+    "ti_row": 76,
+    "rev_row": 41,
+    "opex_row": 58,
+    "dep_row": 73,
+    "K": 17,
+    "equity": {}
+  },
+  "case2_formic_acid_paper.json": {
+    "sheet": "c2_formic_acid_paper",
+    "npv": "B80",
+    "irr": "B81",
+    "cf_row": 77,
+    "tax_row": 76,
+    "ti_row": 74,
+    "rev_row": 41,
+    "opex_row": 56,
+    "dep_row": 71,
+    "K": 16,
+    "equity": {}
+  },
+  "case3_custom_hdpe_pipe_sohar.json": {
+    "sheet": "c3_custom_hdpe_pipe_sohar",
+    "npv": "B134",
+    "irr": "B135",
+    "cf_row": 116,
+    "tax_row": 115,
+    "ti_row": 112,
+    "rev_row": 52,
+    "opex_row": 90,
+    "dep_row": 109,
+    "K": 17,
+    "equity": {
+      "npv": "B136",
+      "irr": "B137"
+    }
+  },
+  "case3_custom_hdpe_pipe_sohar.json#holiday": {
+    "sheet": "c3_custom_hdpe_pipe_soha_hol",
+    "npv": "B134",
+    "irr": "B135",
+    "cf_row": 116,
+    "tax_row": 115,
+    "ti_row": 112,
+    "rev_row": 52,
+    "opex_row": 90,
+    "dep_row": 109,
+    "K": 17,
+    "equity": {
+      "npv": "B136",
+      "irr": "B137"
+    },
+    "variant": "holiday"
+  }
+}

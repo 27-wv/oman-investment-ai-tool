@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "name": "Case 2 - Paper-basis case (CO2-to-formic acid, Tzitzili et al. 2025)",
+    "industry": "Chemicals",
+    "product": "Formic acid (99.78 wt %)",
+    "location": "custom",
+    "currency": "USD",
+    "product_unit": "t"
+  },
+  "technical": {
+    "capacity_basis": "annual",
+    "nameplate_capacity": 13030.0,
+    "utilization": 1.0,
+    "ramp_up": [],
+    "yield": 1.0,
+    "losses": 0.0,
+    "sell_through": 1.0
+  },
+  "timing": {
+    "construction_years": 1,
+    "capex_phasing": [
+      1.0
+    ],
+    "start_year": null,
+    "operating_years": 15
+  },
+  "products": [
+    {
+      "label": "Formic acid",
+      "is_main": true,
+      "price": 1415.3,
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Base price implied by the paper's regression NPV = 73.00x - 99.53 at NPV = 3.79"
+    }
+  ],
+  "capex": [
+    {
+      "id": "fci",
+      "label": "Fixed capital investment (lumped, from paper)",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 21340000.0,
+      "dep_class": "sp_sl10",
+      "vatable": false,
+      "imported_share": 0,
+      "status": "verified",
+      "source": "TZITZILI2025"
+    }
+  ],
+  "variable_costs": [
+    {
+      "label": "Raw materials (CO2, H2, amine, catalyst) - 36 % of OPEX",
+      "category": "Raw materials",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t product",
+      "unit_price": 425.2,
+      "basis": "gross",
+      "esc": "raw_materials",
+      "vatable": false,
+      "status": "derived",
+      "source": "TZITZILI2025"
+    },
+    {
+      "label": "Utilities (power, steam, chilled & cooling water) - 25 % of OPEX",
+      "category": "Utilities (lumped)",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t product",
+      "unit_price": 295.28,
+      "basis": "gross",
+      "esc": "utilities",
+      "vatable": false,
+      "status": "derived",
+      "source": "TZITZILI2025"
+    }
+  ],
+  "fixed_costs": [
+    {
+      "label": "Labour - 15 % of OPEX",
+      "category": "Labour",
+      "basis": "abs",
+      "value": 2308500,
+      "esc": "labour",
+      "status": "derived",
+      "source": "TZITZILI2025"
+    },
+    {
+      "label": "Facility-dependent costs (22 % of OPEX, cash)",
+      "category": "Maintenance, insurance & facility",
+      "basis": "abs",
+      "value": 3385800,
+      "esc": "other_opex",
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Paper: unit production cost 'refers exclusively to the ongoing manufacturing expenses', so the published OPEX is treated as cash cost; depreciation is calculated separately by the engine"
+    },
+    {
+      "label": "Unallocated remainder (2 % of OPEX)",
+      "category": "Other fixed",
+      "basis": "abs",
+      "value": 307800,
+      "esc": "other_opex",
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Paper's shares sum to 98 %"
+    }
+  ],
+  "land": {
+    "mode": "lease",
+    "area_m2": 0,
+    "lease_rate": 0
+  },
+  "working_capital": {
+    "method": "abs",
+    "value": 5400000.0,
+    "recovery_share": 1.0
+  },
+  "startup": {
+    "amount": 0,
+    "tax_treatment": "expense"
+  },
+  "end_of_life": {
+    "salvage_share": {
+      "sp_sl10": 0.05
+    },
+    "decommissioning_cost": 0
+  },
+  "overhaul": {
+    "amount": 0,
+    "interval_years": 0
+  },
+  "other_income": 0,
+  "escalation": {
+    "product_price": 0.04,
+    "raw_materials": 0.04,
+    "utilities": 0.04,
+    "labour": 0.04,
+    "other_opex": 0.04,
+    "capex": 0.0
+  },
+  "tax": {
+    "cit_rate": 0.4,
+    "loss_mode": "immediate",
+    "loss_carryforward_years": 5,
+    "holiday_years": 0,
+    "holiday_eligibility_documented": false,
+    "holiday_losses_indefinite": true,
+    "pillar2_in_scope": false,
+    "payment_lag_years": 0,
+    "vat_rate": 0,
+    "vat_nonrecoverable_share": 0.0,
+    "vat_zero_rated_inputs": false,
+    "customs_rate": 0,
+    "customs_exempt_capex": false,
+    "customs_exempt_inputs": false
+  },
+  "depreciation": {
+    "classes": {
+      "sp_sl10": {
+        "label": "Straight line, 10 yr, 5 % salvage (SuperPro default; paper value not stated)",
+        "method": "sl",
+        "life": 10,
+        "sl_salvage_share": 0.05
+      }
+    }
+  },
+  "financing": {
+    "debt_share": 0,
+    "interest_rate": 0,
+    "tenor_years": 0,
+    "grace_years": 0,
+    "repayment": "annuity",
+    "upfront_fee": 0,
+    "cost_of_equity": null
+  },
+  "discount": {
+    "rate": 0.1,
+    "basis": "Project assumption: 10 % nominal after-tax base-case hurdle rate (editable). Not an official Oman rate and not the paper's rate (the paper's rate is not stated)."
+  },
+  "provenance": {
+    "technical.nameplate_capacity": {
+      "status": "verified",
+      "source": "TZITZILI2025",
+      "note": ""
+    },
+    "timing.operating_years": {
+      "status": "verified",
+      "source": "TZITZILI2025",
+      "note": ""
+    },
+    "timing.construction_years": {
+      "status": "user",
+      "source": null,
+      "note": "Construction duration not stated in the paper text"
+    },
+    "working_capital.value": {
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "TCI 26.74 M - FCI 21.34 M; split between working capital and start-up not given, all treated as working capital"
+    },
+    "escalation.product_price": {
+      "status": "verified",
+      "source": "TZITZILI2025",
+      "note": "4 %/yr inflation stated in paper; applied to prices and costs (assumption about how it was applied)"
+    },
+    "tax.cit_rate": {
+      "status": "user",
+      "source": "INTELLIGEN_SPD",
+      "note": "Not stated in paper text; 40 % = SuperPro Designer documented default. Whether the paper kept it is unknown (Table S19 not available)"
+    },
+    "discount.rate": {
+      "status": "user",
+      "source": null,
+      "note": "Project assumption (10 % base-case hurdle rate), not an official Oman rate. The paper's own rate is not stated; the 7 % software default is kept as the 'Paper reproduction' scenario"
+    }
+  },
+  "case_notes": {
+    "compare_group": "case2",
+    "run_label": "Paper-basis case",
+    "conclusion": "At the assumed 10 % hurdle rate the paper-basis case does not meet the NPV acceptance criterion (IRR 8.71 %). In the 7 % paper-reproduction scenario it does (NPV USD 3.34 M, published 3.79 M). The result depends on the hurdle rate.",
+    "description": "Medium-scale plant converting 14.1 kt/yr CO2 to 13.03 kt/yr formic acid (homogeneous catalytic route, Case A of Tzitzili et al. 2025). The paper reports totals and cost shares only; equipment-level data, prices, tax and discount rates are in supplementary tables that were not available.",
+    "source": "Tzitzili et al. (2025), Processes 13(11) 3626, open access (accessed 6 Dec 2026).",
+    "modelling_choices": [
+      "OPEX split from published shares: raw materials 36 % and utilities 25 % treated as variable; labour 15 %, facility-dependent 22 % and an unallocated 2 % treated as fixed.",
+      "Published OPEX (USD 15.39 M/yr) treated as cash cost, because the paper states the unit production cost covers only ongoing manufacturing expenses; depreciation (10-yr SL, 5 % salvage, SuperPro defaults) is added by the engine. An earlier version of this case assumed depreciation was inside the facility-dependent cost; that assumption was not supported by the sources and was removed (see validation/case2_reconciliation.md).",
+      "Base selling price USD 1,415.3/t derived from the paper's NPV-price regression.",
+      "Tax 40 %: SuperPro Designer documented default (the paper does not state its rate). Base-case discount rate 10 % (project assumption); the 7 % software default is evaluated as the 'Paper reproduction' scenario. 1-year construction is a user assumption (software default is 30 months; see case2_reconciliation.md)."
+    ],
+    "source_discrepancies": [
+      "Paper gives fixed capital USD 21.34 M and total capital USD 26.74 M for Case A; interpreted as FCI vs TCI (difference = working capital + start-up), not as a conflict.",
+      "For Case B the paper gives 49.96 M vs 49.99 M - unclear; not used.",
+      "Paper says Case B break-even price is '15 % higher' than Case A; 1.61/1.36 = 18 %.",
+      "OPEX shares for Case A sum to 98 %."
+    ],
+    "published_results": {
+      "Unit production cost (USD/kg)": 1.18,
+      "NPV (USD M)": 3.79,
+      "IRR": 0.0916,
+      "Break-even price (USD/kg)": 1.36,
+      "ROI": 0.1675,
+      "Payback (yr)": 5.97,
+      "NPV slope vs price (USD M per USD/kg)": 73.0
+    }
+  },
+  "rate_scenarios": [
+    {
+      "name": "Paper reproduction (7 %)",
+      "rate": 0.07,
+      "note": "7 % = SuperPro Designer documented default NPV rate (INTELLIGEN_SPD); used only to compare with the published NPV of USD 3.79 M"
+    }
+  ],
+  "options": {
+    "include_tax": true,
+    "include_financing": false
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "_note": "Location database. Monetary values are in OMR (converted to the project currency with the CBO peg). null = no verified value found; the project's own input is then used and the comparison flags it. Incentives are applied only when the user confirms that eligibility is documented.",
+  "_fields": {
+    "land_lease_omr_m2_yr": "Land lease rate, OMR per m2 per year",
+    "electricity_omr_kwh": "Electricity tariff, OMR per kWh",
+    "water_omr_m3": "Water tariff, OMR per m3",
+    "gas_omr_mmbtu": "Natural gas price, OMR per MMBtu",
+    "tax_holiday_years": "Income-tax exemption period available (conditional)",
+    "customs_exempt_capex": "Customs exemption on plant/equipment imports (conditional)",
+    "customs_exempt_inputs": "Customs exemption on production inputs (conditional)",
+    "vat_zero_rated_inputs": "Supplies into the zone zero-rated, so no input VAT cost (conditional)"
+  },
+  "locations": {
+    "sohar_ic": {
+      "name": "Sohar Industrial City (Madayn)", "governorate": "North Al Batinah", "zone_type": "Industrial estate",
+      "land_lease_omr_m2_yr": {"value": 1.0, "source": "OPAZ_MADAYN", "conditions": "Industrial use, first 5 years; later rate not published"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Non-residential 2025 rate; cost-reflective options for >100 MWh/yr reset annually"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "Non-residential, 2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published; negotiated/tendered with IGC"},
+      "tax_holiday_years": {"value": 5, "source": "OPAZ_MADAYN", "conditions": "Industrial projects; Deloitte (2026) describes it as a non-renewable 5-year manufacturing exemption; requires approval"},
+      "customs_exempt_capex": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "General 5 % duty applies unless an approved exemption exists"},
+      "customs_exempt_inputs": {"value": true, "source": "OPAZ_MADAYN", "conditions": "Production inputs, subject to approval"},
+      "vat_zero_rated_inputs": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "Standard 5 % VAT; recoverable if VAT-registered"}
+    },
+    "rusayl_ic": {
+      "name": "Rusayl Industrial City, Muscat (Madayn)", "governorate": "Muscat", "zone_type": "Industrial estate",
+      "land_lease_omr_m2_yr": {"value": 1.0, "source": "OPAZ_MADAYN", "conditions": "Industrial use, first 5 years"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Non-residential 2025 rate"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published"},
+      "tax_holiday_years": {"value": 5, "source": "OPAZ_MADAYN", "conditions": "Industrial projects, subject to approval"},
+      "customs_exempt_capex": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "General 5 % duty"},
+      "customs_exempt_inputs": {"value": true, "source": "OPAZ_MADAYN", "conditions": "Production inputs, subject to approval"},
+      "vat_zero_rated_inputs": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "Standard 5 % VAT"}
+    },
+    "raysut_ic": {
+      "name": "Raysut Industrial City, Salalah (Madayn)", "governorate": "Dhofar", "zone_type": "Industrial estate",
+      "land_lease_omr_m2_yr": {"value": 1.0, "source": "OPAZ_MADAYN", "conditions": "Industrial use, first 5 years"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Non-residential 2025 rate; Dhofar supply system - confirm with supplier"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published"},
+      "tax_holiday_years": {"value": 5, "source": "OPAZ_MADAYN", "conditions": "Industrial projects, subject to approval"},
+      "customs_exempt_capex": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "General 5 % duty"},
+      "customs_exempt_inputs": {"value": true, "source": "OPAZ_MADAYN", "conditions": "Production inputs, subject to approval"},
+      "vat_zero_rated_inputs": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "Standard 5 % VAT"}
+    },
+    "sur_ic": {
+      "name": "Sur Industrial City (Madayn)", "governorate": "South Ash Sharqiyah", "zone_type": "Industrial estate",
+      "land_lease_omr_m2_yr": {"value": 1.0, "source": "OPAZ_MADAYN", "conditions": "Industrial use, first 5 years"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Non-residential 2025 rate"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published"},
+      "tax_holiday_years": {"value": 5, "source": "OPAZ_MADAYN", "conditions": "Industrial projects, subject to approval"},
+      "customs_exempt_capex": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "General 5 % duty"},
+      "customs_exempt_inputs": {"value": true, "source": "OPAZ_MADAYN", "conditions": "Production inputs, subject to approval"},
+      "vat_zero_rated_inputs": {"value": false, "source": "PWC_OMAN_OTHER", "conditions": "Standard 5 % VAT"}
+    },
+    "duqm_sez": {
+      "name": "Special Economic Zone at Duqm (SEZAD/OPAZ)", "governorate": "Al Wusta", "zone_type": "Special economic zone",
+      "land_lease_omr_m2_yr": {"value": 0.5, "source": "SEZAD_COSTS", "conditions": "Heavy industry rate (medium 0.850, light 1.000); page last updated 2019 - confirm"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Assumes the national non-residential tariff applies; SEZAD page shows pre-2025 tariffs - confirm"},
+      "water_omr_m3": {"value": null, "source": "SEZAD_COSTS", "conditions": "Only meter fees published"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published; Duqm gas allocations tendered (e.g. green steel)"},
+      "tax_holiday_years": {"value": 10, "source": "EY_SEZFZ2025", "conditions": "New qualifying enterprises from start of operations, Royal Decree 38/2025; excluded sectors apply; Pillar Two may limit benefit"},
+      "customs_exempt_capex": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods for construction and operation of the enterprise"},
+      "customs_exempt_inputs": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods used in operation; goods sold into the local market are dutiable"},
+      "vat_zero_rated_inputs": {"value": true, "source": "OPAZ_FAQ", "conditions": "Supplies must meet zero-rating conditions; VAT registration required"}
+    },
+    "sohar_fz": {
+      "name": "Sohar Freezone", "governorate": "North Al Batinah", "zone_type": "Free zone",
+      "land_lease_omr_m2_yr": {"value": null, "source": null, "conditions": "No verified published rate found - enter the quoted rate"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Assumes national non-residential tariff - confirm"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published"},
+      "tax_holiday_years": {"value": 10, "source": "EY_SEZFZ2025", "conditions": "Royal Decree 38/2025 for new enterprises. Deloitte (2026) still quotes 'up to 30 years' for free zones (legacy regime) - discrepancy, check the licence"},
+      "customs_exempt_capex": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods for construction and operation"},
+      "customs_exempt_inputs": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods sold locally are dutiable"},
+      "vat_zero_rated_inputs": {"value": true, "source": "OPAZ_FAQ", "conditions": "Zero-rating conditions apply"}
+    },
+    "salalah_fz": {
+      "name": "Salalah Free Zone", "governorate": "Dhofar", "zone_type": "Free zone",
+      "land_lease_omr_m2_yr": {"value": null, "source": null, "conditions": "No verified published rate found - enter the quoted rate"},
+      "electricity_omr_kwh": {"value": 0.025, "source": "APSR_TARIFF2025", "conditions": "Assumes national non-residential tariff - confirm"},
+      "water_omr_m3": {"value": 0.990, "source": "WATER_TARIFF2020", "conditions": "2020 announcement - may be outdated"},
+      "gas_omr_mmbtu": {"value": null, "source": "IGC_GAS2025", "conditions": "Not published"},
+      "tax_holiday_years": {"value": 10, "source": "EY_SEZFZ2025", "conditions": "Royal Decree 38/2025 for new enterprises; legacy agreements may differ"},
+      "customs_exempt_capex": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods for construction and operation"},
+      "customs_exempt_inputs": {"value": true, "source": "EY_SEZFZ2025", "conditions": "Goods sold locally are dutiable"},
+      "vat_zero_rated_inputs": {"value": true, "source": "OPAZ_FAQ", "conditions": "Zero-rating conditions apply"}
+    },
+    "custom": {
+      "name": "Custom location (user-defined)", "governorate": "-", "zone_type": "User-defined",
+      "land_lease_omr_m2_yr": {"value": null, "source": null, "conditions": "User input"},
+      "electricity_omr_kwh": {"value": null, "source": null, "conditions": "User input"},
+      "water_omr_m3": {"value": null, "source": null, "conditions": "User input"},
+      "gas_omr_mmbtu": {"value": null, "source": null, "conditions": "User input"},
+      "tax_holiday_years": {"value": 0, "source": null, "conditions": "User input"},
+      "customs_exempt_capex": {"value": false, "source": null, "conditions": "User input"},
+      "customs_exempt_inputs": {"value": false, "source": null, "conditions": "User input"},
+      "vat_zero_rated_inputs": {"value": false, "source": null, "conditions": "User input"}
+    }
+  }
+}

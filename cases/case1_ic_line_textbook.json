@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "name": "Case 1 - IC production line (Sullivan Ex. 7-18, textbook basis)",
+    "industry": "Semiconductor / electronics manufacturing",
+    "product": "Integrated circuits (lumped)",
+    "location": "custom",
+    "currency": "USD",
+    "product_unit": "USD of gross income"
+  },
+  "technical": {
+    "capacity_basis": "annual",
+    "nameplate_capacity": 30000000,
+    "utilization": 1.0,
+    "ramp_up": [],
+    "yield": 1.0,
+    "losses": 0.0,
+    "sell_through": 1.0
+  },
+  "timing": {
+    "construction_years": 1,
+    "capex_phasing": [
+      1.0
+    ],
+    "start_year": null,
+    "operating_years": 5
+  },
+  "products": [
+    {
+      "label": "Integrated circuits (gross income, lumped)",
+      "is_main": true,
+      "price": 1.0,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "capex": [
+    {
+      "id": "facility",
+      "label": "IC production facility",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 60000000,
+      "dep_class": "macrs5",
+      "vatable": false,
+      "imported_share": 0,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "variable_costs": [],
+  "fixed_costs": [
+    {
+      "label": "Operating expenses (not split in source)",
+      "category": "Operating expenses",
+      "basis": "abs",
+      "value": 8000000,
+      "status": "from_files",
+      "source": "SULLIVAN2019"
+    }
+  ],
+  "land": {
+    "mode": "purchase",
+    "purchase_cost": 275000,
+    "recovery_share": 1.0,
+    "status": "from_files",
+    "source": "SULLIVAN2019"
+  },
+  "working_capital": {
+    "method": "abs",
+    "value": 10000000,
+    "recovery_share": 1.0
+  },
+  "startup": {
+    "amount": 0,
+    "tax_treatment": "expense"
+  },
+  "end_of_life": {
+    "salvage_share": {},
+    "decommissioning_cost": 0
+  },
+  "overhaul": {
+    "amount": 0,
+    "interval_years": 0
+  },
+  "other_income": 0,
+  "escalation": {
+    "product_price": 0,
+    "raw_materials": 0,
+    "utilities": 0,
+    "labour": 0,
+    "other_opex": 0,
+    "capex": 0
+  },
+  "tax": {
+    "cit_rate": 0.25,
+    "loss_mode": "immediate",
+    "loss_carryforward_years": 5,
+    "holiday_years": 0,
+    "holiday_eligibility_documented": false,
+    "holiday_losses_indefinite": true,
+    "pillar2_in_scope": false,
+    "payment_lag_years": 0,
+    "vat_rate": 0,
+    "vat_nonrecoverable_share": 0.0,
+    "vat_zero_rated_inputs": false,
+    "customs_rate": 0,
+    "customs_exempt_capex": false,
+    "customs_exempt_inputs": false
+  },
+  "depreciation": {
+    "classes": {
+      "macrs5": {
+        "label": "MACRS (GDS) 5-year",
+        "method": "macrs",
+        "macrs_class": 5
+      }
+    }
+  },
+  "financing": {
+    "debt_share": 0,
+    "interest_rate": 0,
+    "tenor_years": 0,
+    "grace_years": 0,
+    "repayment": "annuity",
+    "upfront_fee": 0,
+    "cost_of_equity": null
+  },
+  "discount": {
+    "rate": 0.12,
+    "basis": "After-tax MARR given in Sullivan et al. (2019) Example 7-18"
+  },
+  "provenance": {
+    "technical.nameplate_capacity": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "timing.operating_years": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "working_capital.value": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "tax.cit_rate": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "discount.rate": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": ""
+    },
+    "tax.loss_mode": {
+      "status": "from_files",
+      "source": "SULLIVAN2019",
+      "note": "Textbook assumes negative taxable income creates a tax credit (Sec. 7.9)"
+    }
+  },
+  "case_notes": {
+    "description": "Ajax Semiconductor evaluates an additional integrated-circuit production line: land USD 275,000, facility USD 60 M (MACRS GDS 5-yr, zero MV after 5 years), working capital USD 10 M, gross income USD 30 M/yr, operating expenses USD 8 M/yr, effective tax rate 25 %, after-tax MARR 12 %.",
+    "source": "Sullivan, Wicks & Koelling (2019), Example 7-18 and Table 7-8, pp. 392-393 (student's course file).",
+    "modelling_choices": [
+      "Revenue is modelled as 30,000,000 'USD of gross income' units at USD 1/unit because the source gives no physical volume; unit costs and break-even are therefore per USD of sales.",
+      "The USD 8 M operating expenses are not split into fixed and variable in the source; they are entered as fixed (user assumption) - this only affects break-even, not NPV/IRR."
+    ],
+    "source_discrepancies": [
+      "Table 7-8 column D header reads '-0.4(C)' but the stated tax rate is 25 %; the tabulated taxes use 25 %.",
+      "Table 7-8 shows year-4 tax as -3,772,200; 0.25 x 15,088,000 = -3,772,000 (the ATCF 18,228,000 is consistent with 3,772,000).",
+      "Disposal tax credit shown as 1,728,800 in the table and 1,728,000 in the text; 0.25 x 6,912,000 = 1,728,000. Book value printed once as 6,912,900 (should be 6,912,000)."
+    ],
+    "published_results": {
+      "NPV (project, after tax)": 6158093,
+      "IRR (project, after tax)": 0.153,
+      "ATCF": [
+        -70275000,
+        19500000,
+        21300000,
+        19380000,
+        18228000,
+        29367000
+      ]
+    }
+  },
+  "options": {
+    "include_tax": true,
+    "include_financing": false
+  }
+}

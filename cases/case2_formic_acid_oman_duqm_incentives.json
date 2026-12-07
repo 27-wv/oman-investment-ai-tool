@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "name": "Case 2 - Duqm with incentives (eligibility assumed documented)",
+    "industry": "Chemicals",
+    "product": "Formic acid (99.78 wt %)",
+    "location": "duqm_sez",
+    "currency": "USD",
+    "product_unit": "t"
+  },
+  "technical": {
+    "capacity_basis": "annual",
+    "nameplate_capacity": 13030.0,
+    "utilization": 1.0,
+    "ramp_up": [],
+    "yield": 1.0,
+    "losses": 0.0,
+    "sell_through": 1.0
+  },
+  "timing": {
+    "construction_years": 2,
+    "capex_phasing": [
+      0.4,
+      0.6
+    ],
+    "start_year": 2027,
+    "operating_years": 15
+  },
+  "products": [
+    {
+      "label": "Formic acid",
+      "is_main": true,
+      "price": 1415.3,
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Base price implied by the paper's regression NPV = 73.00x - 99.53 at NPV = 3.79"
+    }
+  ],
+  "capex": [
+    {
+      "id": "fci",
+      "label": "Fixed capital investment (lumped, from paper)",
+      "group": "Equipment",
+      "basis": "abs",
+      "value": 21340000.0,
+      "dep_class": "equipment",
+      "vatable": true,
+      "imported_share": 0.6,
+      "status": "verified",
+      "source": "TZITZILI2025"
+    }
+  ],
+  "variable_costs": [
+    {
+      "label": "Raw materials (CO2, H2, amine, catalyst) - 36 % of OPEX",
+      "category": "Raw materials",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t product",
+      "unit_price": 425.2,
+      "basis": "gross",
+      "esc": "raw_materials",
+      "vatable": false,
+      "status": "derived",
+      "source": "TZITZILI2025"
+    },
+    {
+      "label": "Utilities (power, steam, chilled & cooling water) - 25 % of OPEX",
+      "category": "Utilities (lumped)",
+      "specific_consumption": 1.0,
+      "consumption_unit": "t product",
+      "unit_price": 295.28,
+      "basis": "gross",
+      "esc": "utilities",
+      "vatable": false,
+      "status": "derived",
+      "source": "TZITZILI2025"
+    }
+  ],
+  "fixed_costs": [
+    {
+      "label": "Labour - 15 % of OPEX",
+      "category": "Labour",
+      "basis": "abs",
+      "value": 2308500,
+      "esc": "labour",
+      "status": "derived",
+      "source": "TZITZILI2025"
+    },
+    {
+      "label": "Facility-dependent costs (22 % of OPEX, cash)",
+      "category": "Maintenance, insurance & facility",
+      "basis": "abs",
+      "value": 3385800,
+      "esc": "other_opex",
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Paper: unit production cost 'refers exclusively to the ongoing manufacturing expenses', so the published OPEX is treated as cash cost; depreciation is calculated separately by the engine"
+    },
+    {
+      "label": "Unallocated remainder (2 % of OPEX)",
+      "category": "Other fixed",
+      "basis": "abs",
+      "value": 307800,
+      "esc": "other_opex",
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "Paper's shares sum to 98 %"
+    }
+  ],
+  "land": {
+    "mode": "lease",
+    "area_m2": 40000,
+    "lease_rate": 1.3004,
+    "status": "verified",
+    "source": "SEZAD_COSTS"
+  },
+  "working_capital": {
+    "method": "abs",
+    "value": 5400000.0,
+    "recovery_share": 1.0
+  },
+  "startup": {
+    "amount": 0,
+    "tax_treatment": "expense"
+  },
+  "end_of_life": {
+    "salvage_share": {
+      "equipment": 0.05
+    },
+    "decommissioning_cost": 0
+  },
+  "overhaul": {
+    "amount": 0,
+    "interval_years": 0
+  },
+  "other_income": 0,
+  "escalation": {
+    "product_price": 0.01,
+    "raw_materials": 0.01,
+    "utilities": 0.01,
+    "labour": 0.01,
+    "other_opex": 0.01,
+    "capex": 0.0
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "loss_mode": "carryforward",
+    "loss_carryforward_years": 5,
+    "holiday_years": 10,
+    "holiday_eligibility_documented": true,
+    "holiday_losses_indefinite": true,
+    "pillar2_in_scope": false,
+    "payment_lag_years": 0,
+    "vat_rate": 0.05,
+    "vat_nonrecoverable_share": 0.0,
+    "vat_zero_rated_inputs": true,
+    "customs_rate": 0.05,
+    "customs_exempt_capex": true,
+    "customs_exempt_inputs": true
+  },
+  "depreciation": {
+    "classes": {
+      "sp_sl10": {
+        "label": "Straight line, 10 yr, 5 % salvage (SuperPro default; paper value not stated)",
+        "method": "sl",
+        "life": 10,
+        "sl_salvage_share": 0.05
+      }
+    }
+  },
+  "financing": {
+    "debt_share": 0,
+    "interest_rate": 0,
+    "tenor_years": 0,
+    "grace_years": 0,
+    "repayment": "annuity",
+    "upfront_fee": 0,
+    "cost_of_equity": null
+  },
+  "discount": {
+    "rate": 0.1,
+    "basis": "Project assumption: 10 % nominal after-tax base-case hurdle rate (editable), not an official Oman rate. Reference only: average Omani bank lending rate 5.3 % (CBO, Aug 2026) plus a risk premium for a first-of-a-kind chemical plant."
+  },
+  "provenance": {
+    "technical.nameplate_capacity": {
+      "status": "verified",
+      "source": "TZITZILI2025",
+      "note": ""
+    },
+    "timing.operating_years": {
+      "status": "verified",
+      "source": "TZITZILI2025",
+      "note": ""
+    },
+    "timing.construction_years": {
+      "status": "user",
+      "source": null,
+      "note": ""
+    },
+    "working_capital.value": {
+      "status": "derived",
+      "source": "TZITZILI2025",
+      "note": "TCI 26.74 M - FCI 21.34 M; split between working capital and start-up not given, all treated as working capital"
+    },
+    "escalation.product_price": {
+      "status": "user",
+      "source": "NCSI_CPI2025",
+      "note": "1 %/yr, based on 2025 Oman CPI average; forward-looking assumption"
+    },
+    "tax.cit_rate": {
+      "status": "verified",
+      "source": "PWC_OMAN_RATES",
+      "note": ""
+    },
+    "discount.rate": {
+      "status": "user",
+      "source": "CBO_LENDING2026",
+      "note": "Project assumption (10 % base-case hurdle rate), not an official Oman rate"
+    },
+    "tax.holiday_years": {
+      "status": "verified",
+      "source": "EY_SEZFZ2025",
+      "note": "Applies only to qualifying enterprises; not applied until eligibility is documented"
+    },
+    "land.area_m2": {
+      "status": "user",
+      "source": null,
+      "note": "Plot size not in paper - user assumption"
+    },
+    "tax.holiday_eligibility_documented": {
+      "status": "user",
+      "source": "EY_SEZFZ2025",
+      "note": "ASSUMPTION: eligibility for the SEZ 10-year exemption and customs/VAT relief is treated as documented. It is not verified for this project."
+    }
+  },
+  "case_notes": {
+    "compare_group": "case2",
+    "run_label": "Duqm with incentives",
+    "conclusion": "At the assumed 10% hurdle rate, the Duqm case does not meet the NPV acceptance criterion. Its result is sensitive to the hurdle rate and improves with incentives; therefore, this is a conditional preliminary assessment, not a definitive statement that the project is not viable.",
+    "description": "Same as the Duqm case, but the SEZ incentives are applied as if eligibility were documented: 10-year income-tax exemption (losses in the exemption period carried forward without expiry), customs exemption on capital goods and inputs, and zero-rated VAT on inputs. Eligibility has NOT been verified for this project.",
+    "source": "Plant data: Tzitzili et al. (2025). Oman data: sources.json.",
+    "modelling_choices": [
+      "60 % of fixed capital assumed imported (user assumption).",
+      "Utility costs cannot be re-priced at Omani tariffs because the paper gives no kWh/steam quantities; a location comparison therefore only changes land, tax, customs and VAT for this case."
+    ]
+  },
+  "options": {
+    "include_tax": true,
+    "include_financing": false
+  }
+}
