@@ -13,7 +13,7 @@ oman_tea_tool/
 ├── packages.txt              System package for Streamlit Community Cloud (Chromium, for PDF charts)
 ├── .streamlit/config.toml    Server and theme settings
 ├── tools/make_samples.py     Regenerates sample_outputs/ (PDF + Excel per case and for the ammonia test project)
-├── tools/browser_checks/     Real-browser (Playwright) checks of the input → Run → results workflow
+├── tools/browser_checks/     Real-browser (Playwright) checks: input → Run → results, plus t_new_features.py for the estimator and Sobol
 ├── tea/                        Calculation package
 │   ├── engine.py               Deterministic cash-flow engine and KPIs
 │   ├── depreciation.py         SL, declining balance (Oman pools), MACRS, expense

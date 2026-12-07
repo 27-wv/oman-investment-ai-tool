@@ -253,10 +253,10 @@ def sobol_chart(df, meta, metric="NPV"):
                 error_x=dict(type="data", array=d["ST conf"], color=TXT2, thickness=1.2, width=4),
                 hovertemplate="%{y}<br>ST = %{x:.3f}<extra></extra>")
     fig.update_layout(barmode="group")
+    # kept short: this chart is drawn in a half-width column beside the tornado
     rng = meta.get("range", 0.2) * 100
     s1 = meta.get("sum_S1")
-    sub = (f"All inputs varied together, ±{rng:g} %; {meta.get('runs', 0):,} model runs "
-           f"(Sobol, n = {meta.get('n', '?')}); bars show the share of the variance in {metric}")
+    sub = f"All inputs varied together, ±{rng:g} %; {meta.get('runs', 0):,} model runs"
     if s1 is not None:
         sub += f"; S1 sums to {s1:.2f}"
     return _layout(fig, f"Global sensitivity of {metric} (Sobol indices)",
