@@ -89,7 +89,14 @@ def blank_project() -> dict:
     return p
 
 
+# Scratch-pad sections that are stored with the project but take no part in the
+# calculation, so changing them must not mark the results out of date.
+NON_INPUT_SECTIONS = ("capex_estimate",)
+
+
 def canon(p) -> str:
+    if isinstance(p, dict) and any(k in p for k in NON_INPUT_SECTIONS):
+        p = {k: v for k, v in p.items() if k not in NON_INPUT_SECTIONS}
     return json.dumps(p, sort_keys=True, default=str)
 
 

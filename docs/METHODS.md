@@ -19,6 +19,15 @@ All results come from the deterministic engine in `tea/engine.py`. The AI assist
 - Customs duty = rate × imported share × item (unless an approved exemption is marked); non-recoverable VAT = VAT × non-recoverable share × item. Both are capitalised with the item, so they are depreciated and **not** counted again in OPEX.
 - FCI = Σ items (incl. duty and non-recoverable VAT). **TCI = FCI (as spent) + land purchase + start-up cost + working capital.**
 
+## Equipment-based CAPEX estimator (optional, does not feed the engine by itself)
+A second route to a capital cost, to put beside the CAPEX typed into the project. For each item of equipment:
+- Purchased cost from a published size-cost correlation, C_p = f(S), with the number of units. Most correlations offered are Turton et al. (2018) Appendix A, which carry a 2001 cost basis; every row reports its own source and cost year.
+- Escalation to the chosen year with the Chemical Engineering Plant Cost Index: C_target = C_base × CEPCI_target / CEPCI_base (2001 = 394.3, 2024 = 800.0).
+- Installed ("direct") cost = purchased cost × (1 + Σ factors) for the process type, the factors being erection, piping, instrumentation, electrical, civil, structural and lagging. Fluids = 3.20, Mixed = 3.10, Solids = 2.50, Electrical = 3.30.
+- Costs are calculated in USD and converted at the CBO peg (1 OMR = 2.6008 USD) when the project is in OMR.
+Two conventions of the correlation package show up in the output and are stated beside it: the **material factor multiplies the installed cost, not the purchased cost** (Hand/Sinnott convention), so the purchased-cost column is the carbon-steel figure for the size given, whereas Turton's own tables apply a material factor to the purchased cost; and a size **above** a correlation's published range is extrapolated, while a size **below** it is refused. The tool warns in both directions and names the valid range.
+This is a study-level estimate (roughly −30 % to +50 %). It excludes land, working capital, licences, site preparation and owner's costs, and it is not a quotation. Nothing enters the project until the user copies the rows into the CAPEX table, and the copied rows are labelled *Derived / calculated* with their source, so they appear that way in the input register and the report.
+
 ## Operating costs
 - Variable cost = quantity (gross output or sales) × specific consumption × unit price × (1+e)^k; duty/VAT added as above.
 - Fixed cost = amount, % of FCI, or headcount × salary × (1 + benefits); land lease = area × rate.

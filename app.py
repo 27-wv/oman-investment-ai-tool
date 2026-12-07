@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from tea import ai, analysis, charts, report, theme
+from tea import ai, analysis, capex_estimator, charts, report, theme
 from tea.engine import DEFAULT_DEP_CLASSES
 from tea.model import (STATUS_LABELS, apply_location, get_path, load_locations, load_sources,
                        mark_user_edit, reference_note, set_path)
@@ -46,7 +46,8 @@ ss.setdefault("_wmeta", {})   # widget key -> how to write its value into the dr
 def new_record(draft, original=None):
     return {"draft": draft, "original": copy.deepcopy(original) if original else None, "V": 0,
             "saved_sig": canon(draft), "runs": 0, "run": None, "run_sig": None, "errors": None,
-            "loc_log": None, "pdf": None, "xlsx": None, "ai_text": "", "ai_scen": [], "ai_guidance": ""}
+            "loc_log": None, "pdf": None, "xlsx": None, "ai_text": "", "ai_scen": [], "ai_guidance": "",
+            "capex_est": None}
 
 
 def project_key(group, idx=None):
@@ -611,6 +612,10 @@ def project_view():
                 st.rerun()
         ss["_goto"] = "2 · Results"
         st.rerun()
+    if actions.get("add_capex"):
+        D.setdefault("capex", []).extend(actions["add_capex"])
+        R["V"] += 1                      # rebuild the CAPEX editor from the draft
+        st.rerun()
     if actions.get("apply_loc"):
         loc, inc = actions["apply_loc"]
         newp, log = apply_location(D, loc, inc)
@@ -770,6 +775,7 @@ def inputs_section(group, actions):
                "note": st.column_config.TextColumn("Note", width="medium")},
               "value", numeric=("value", "imported_share"), boolean=("vatable",), visible=vis)
         st.caption("New rows default to: basis Amount, group Other, depreciation class Plant & machinery.")
+        capex_estimator_section(actions)
         st.markdown("**Land**")
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -983,6 +989,136 @@ def inputs_section(group, actions):
                        for s in ed.columns if s != "Input"}
             if _has_edits(sk):
                 D.setdefault("analysis_settings", {})["scenarios"] = newscen
+
+
+# ---------------------------------------------------------------------------
+# CAPEX ESTIMATOR (a second opinion beside the CAPEX the user typed in)
+# ---------------------------------------------------------------------------
+EST_COLS = ["label", "equipment", "material", "size", "size2", "num_units"]
+
+
+def _eq_choices(turton_only):
+    cat = capex_estimator.catalogue()
+    if turton_only:
+        cat = cat[cat["Turton"]]
+    cat = cat.sort_values(["category", "type"])
+    return {f"{r['category']} — {r['type']}": (r["category"], r["type"]) for _, r in cat.iterrows()}
+
+
+def capex_estimator_section(actions):
+    """Estimate equipment cost from sizes. It never writes to the project by
+    itself: the user clicks to copy the result into the CAPEX table above."""
+    st.markdown("**Estimate capital cost from equipment sizes** (optional, second opinion)")
+    with st.expander("Open the equipment cost estimator"):
+        try:
+            years = capex_estimator.cepci_years()
+        except capex_estimator.EstimatorUnavailable as exc:
+            st.info(str(exc))
+            return
+        st.caption(
+            "Costs each item from a published size-cost correlation, escalates it to the chosen year "
+            "with the Chemical Engineering Plant Cost Index, and multiplies by an installation factor. "
+            "Most correlations here are Turton et al. (2018) Appendix A, on a 2001 cost basis. This is a "
+            f"**{capex_estimator.ACCURACY_NOTE}**, not a quotation, and it changes nothing above until you "
+            "click *Add to the CAPEX table*.")
+        c1, c2, c3 = st.columns(3)
+        proc = c1.selectbox("Process type", capex_estimator.PROCESS_TYPES, key=wkey("est_proc"),
+                            help="Sets the installation factor: erection, piping, instrumentation, "
+                                 "electrical, civil, structural and lagging.")
+        ty = c2.selectbox("Cost year (CEPCI)", years[::-1], key=wkey("est_year"),
+                          help="The year the estimate is expressed in.")
+        turton = c3.toggle("Turton correlations only", value=True, key=wkey("est_turton"),
+                           help="Off also offers Seider, Towler and Perry correlations. "
+                                "Every row reports which source its correlation came from.")
+        st.caption(f"Installation factor for {proc}: installed cost = purchased cost × "
+                   f"{capex_estimator.installation_multiplier(proc):.2f}. All amounts in {cur}.")
+
+        choices = _eq_choices(turton)
+        ek = wkey("est_tbl")
+        if ek + "|base" not in ss:
+            saved = (D.get("capex_estimate") or {}).get("items") or []
+            ss[ek + "|base"] = pd.DataFrame(saved, columns=EST_COLS) if saved else \
+                pd.DataFrame([{c: None for c in EST_COLS}])
+        ed = st.data_editor(
+            ss[ek + "|base"], key=ek, num_rows="dynamic", hide_index=True, width="stretch",
+            column_config={
+                "label": st.column_config.TextColumn("Item / tag", width="medium"),
+                "equipment": st.column_config.SelectboxColumn("Equipment (category — type)",
+                                                              options=list(choices), width="large"),
+                "material": st.column_config.SelectboxColumn("Material",
+                                                             options=capex_estimator.materials()),
+                "size": st.column_config.NumberColumn("Size", min_value=0.0, format="%.6g"),
+                "size2": st.column_config.NumberColumn("Second size (only if asked for)",
+                                                       min_value=0.0, format="%.6g"),
+                "num_units": st.column_config.NumberColumn("Identical units", min_value=1, step=1)})
+        rows = [r for r in ed.to_dict("records") if r.get("equipment")]
+        D["capex_estimate"] = {"items": [{c: _clean(r.get(c)) for c in EST_COLS} for r in rows],
+                               "process_type": proc, "target_year": int(ty)}
+
+        if rows:
+            ref = []
+            for r in rows:
+                cat_, typ_ = choices.get(r["equipment"], (None, None))
+                hit = capex_estimator.catalogue()
+                hit = hit[(hit["category"] == cat_) & (hit["type"] == typ_)]
+                if len(hit):
+                    h = hit.iloc[0]
+                    ref.append({"Equipment": r["equipment"], "Size unit": h["size unit"],
+                                "Valid range": f"{h['size min']:g} to {h['size max']:g}",
+                                "Cost basis year": h["cost year"], "Correlation source": h["source"]})
+            if ref:
+                st.caption("Units and published size range for the equipment you chose:")
+                st.dataframe(pd.DataFrame(ref), hide_index=True, width="stretch")
+
+        if st.button("Calculate estimate", type="primary", key=wkey("est_go"), disabled=not rows):
+            items = []
+            for r in rows:
+                cat_, typ_ = choices.get(r["equipment"], (None, None))
+                items.append({"label": r.get("label"), "category": cat_, "type": typ_,
+                              "material": r.get("material"), "size": r.get("size"),
+                              "size2": r.get("size2"), "num_units": r.get("num_units") or 1})
+            try:
+                R["capex_est"] = capex_estimator.estimate(items, target_year=int(ty),
+                                                          process_type=proc, currency=cur)
+            except Exception as exc:
+                R["capex_est"] = None
+                st.error(f"The estimate could not be calculated: {exc}")
+
+        got = R.get("capex_est")
+        if got:
+            edf, notes = got
+            t = capex_estimator.totals(edf)
+            show = edf.copy()
+            for c in ("Purchased cost", "Installed cost"):
+                show[c] = show[c].map(lambda v: f"{v:,.0f}")
+            st.dataframe(show, hide_index=True, width="stretch")
+            m = st.columns(3)
+            m[0].metric(f"Purchased equipment ({cur})", f"{t['purchased']:,.0f}")
+            m[1].metric(f"Installed equipment ({cur})", f"{t['installed']:,.0f}")
+            m[2].metric("Items costed", f"{t['items']}" + (f" ({t['failed']} failed)" if t["failed"] else ""))
+            for n in notes:
+                st.warning(n)
+            if t["failed"]:
+                st.caption(":orange[Rows with a Problem were skipped and are not in the totals.]")
+            try:
+                comp = capex_estimator.comparison(D, edf)
+                st.caption("Against the CAPEX already in the table above:")
+                st.dataframe(pd.DataFrame({
+                    "Basis": comp["Basis"],
+                    "Amount": [f"{v:,.0f} {cur}" if "difference" not in b else f"{v:+.1f} %"
+                               for b, v in zip(comp["Basis"], comp["Amount"])]}),
+                    hide_index=True, width="stretch")
+            except ValueError as exc:
+                st.info(str(exc))
+            st.markdown("**Copy into the CAPEX table**")
+            c1, c2 = st.columns([2, 1])
+            how = c1.radio("How", ["One combined row", "One row per item"], horizontal=True,
+                           key=wkey("est_how"), label_visibility="collapsed")
+            if c2.button("Add to the CAPEX table", key=wkey("est_add"), disabled=not t["items"]):
+                actions["add_capex"] = capex_estimator.to_capex_rows(
+                    edf, one_row=(how == "One combined row"))
+            st.caption("Added rows are labelled *Derived / calculated* with their source, so they show up "
+                       "that way in the input register and the report. Review them before running.")
 
 
 # ---------------------------------------------------------------------------

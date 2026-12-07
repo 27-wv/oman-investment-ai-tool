@@ -19,6 +19,7 @@ LIMITATIONS = [
     "Oman tariff, land and incentive values are as published on the access date and may be outdated (see each source's date).",
     "Location comparison changes only parameters with location data (land, electricity, water, gas, tax exemption, customs, VAT); logistics differences need user input.",
     "Sensitivity analysis (tornado, spider and Sobol) varies inputs over a symmetric user-chosen range with uniform probability; these ranges are assumptions, not fitted distributions, so the indices rank the inputs but are not probabilities of any outcome.",
+    "The equipment CAPEX estimator is a study-level estimate (about -30 % to +50 %) from generic published size-cost correlations escalated by CEPCI; it covers process equipment only (no land, working capital, licences, site preparation or owner's costs), extrapolates outside the published size ranges, and is not a quotation. It affects results only where the user has copied its rows into the CAPEX table, where they appear as derived values.",
 ]
 
 
